@@ -1,11 +1,11 @@
 import matplotlib as mpl
-mpl.use('Agg')
+
+mpl.use("Agg")
 
 import matplotlib.pyplot as plt
 import numpy
 
 from waves import *
-
 
 markers = ["o", "v", "s", "+", "x", "d", "p", "*"]
 
@@ -15,15 +15,15 @@ def plot_eigenvectors(eigensystem, markersize=6):
     x = numpy.arange(0, len(eigenvectors[0]), 1)
     fig = plt.figure()
     for val, vec, marker in zip(eigenvalues, eigenvectors, markers):
-        plt.plot(x, vec, marker=marker, markersize=markersize,
-                 label="λ = %G" % val)
+        plt.plot(x, vec, marker=marker, markersize=markersize, label="λ = %G" % val)
 
     plt.legend(bbox_to_anchor=(1.04, 0.5), loc="center left", borderaxespad=0)
     return fig
 
 
-def create_and_save_plots(five_filename="eigenvalues_5_beads.pdf",
-                          hundred_filename="eigenvalues_100_beads.pdf"):
+def create_and_save_plots(
+    five_filename="eigenvalues_5_beads.pdf", hundred_filename="eigenvalues_100_beads.pdf"
+):
     A = bead_matrix(5)
     eigensystem = sorted_eigensystem(A)
     eigenvalues, eigenvectors = eigensystem
@@ -36,8 +36,7 @@ def create_and_save_plots(five_filename="eigenvalues_5_beads.pdf",
     fig1 = plot_eigenvectors(eigensystem)
     fig1.savefig(five_filename, bbox_inches="tight")
 
-    fig2 = plot_eigenvectors(
-        sorted_eigensystem(bead_matrix(100), top_k=5), markersize=4)
+    fig2 = plot_eigenvectors(sorted_eigensystem(bead_matrix(100), top_k=5), markersize=4)
     fig2.savefig(hundred_filename, bbox_inches="tight")
 
 

@@ -17,8 +17,8 @@ def test_generate_many_tessellations():
                     config = TessellationConfiguration(p, q)
                     tessellation = HyperbolicTessellation(config)
                     tessellation.render(
-                        filename=os.path.join(
-                            tmpdir, "tessellation_{}_{}.svg".format(p, q)),
-                        canvas_width=500)
+                        filename=os.path.join(tmpdir, "tessellation_{}_{}.svg".format(p, q)),
+                        canvas_width=500,
+                    )
     finally:
         shutil.rmtree(tmpdir)

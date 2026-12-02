@@ -27,9 +27,6 @@ def test_center_polygon():
     b_y = 0.5 * math.sqrt(2 - math.sqrt(3))
     starting_vertex = Point(x=b_x, y=b_y)
 
-    vertices = [
-        rotate_around_origin(k * math.pi / 3, starting_vertex)
-        for k in range(6)
-    ]
+    vertices = [rotate_around_origin(k * math.pi / 3, starting_vertex) for k in range(6)]
 
     assert_iterables_are_close(tessellation.compute_center_polygon(), vertices)

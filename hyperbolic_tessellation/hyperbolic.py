@@ -60,10 +60,10 @@ def compute_fundamental_triangle(tessellation_configuration):
     tan_p = math.tan(math.pi / p)
     Z = math.tan(math.pi / p + math.pi / q) * tan_p
 
-    b_x = math.sqrt(1 / (1 + 2 * Z - tan_p ** 2))
+    b_x = math.sqrt(1 / (1 + 2 * Z - tan_p**2))
     b_y = b_x * tan_p
     g_x = b_x * (Z + 1)
-    d_x = g_x - math.sqrt(b_y ** 2 + (b_x - g_x) ** 2)
+    d_x = g_x - math.sqrt(b_y**2 + (b_x - g_x) ** 2)
 
     A = Point(0, 0)
     B = Point(b_x, b_y)
@@ -89,9 +89,8 @@ class PoincareDiskModel(Circle):
         If the two points are collinear with the center of the underlying
         Poincare disk model, return a Line or a VerticalLine, as appropriate.
         """
-        if orientation(p1, p2, self.center) == 'collinear':
+        if orientation(p1, p2, self.center) == "collinear":
             return Line.through(p1, p2)
         else:
-            circle = circle_through_points_perpendicular_to_circle(
-                p1, p2, self)
+            circle = circle_through_points_perpendicular_to_circle(p1, p2, self)
             return PoincareDiskLine(circle.center, circle.radius)

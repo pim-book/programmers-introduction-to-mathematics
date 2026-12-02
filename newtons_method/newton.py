@@ -1,10 +1,11 @@
-'''
+"""
 Note, the ability for Newton's method to converge depends heavily on
 the size of this threshold compared to the size of the derivatives
 in the function being computed. For example, the tests for this file
 will not converge if the threshold is decreased to 1e-16, even though
 they are finding the correct root.
-'''
+"""
+
 THRESHOLD = 1e-12
 
 
@@ -33,6 +34,7 @@ def newton_sequence(f, f_derivative, starting_x, threshold=THRESHOLD):
 
 
 if __name__ == "__main__":
+
     def f(x):
         return x**5 - x - 1
 

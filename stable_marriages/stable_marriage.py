@@ -3,7 +3,7 @@ import itertools
 
 class Suitor:
     def __init__(self, id, preference_list):
-        """ A Suitor consists of an integer id (between 0 and the total number
+        """A Suitor consists of an integer id (between 0 and the total number
         of Suitors), and a preference list implicitly defining a ranking of the
         set of Suiteds.
 
@@ -47,8 +47,9 @@ class Suited:
         if len(self.current_suitors) == 0:
             return set()
 
-        self.held = min(self.current_suitors,
-                        key=lambda suitor: self.preference_list.index(suitor.id))
+        self.held = min(
+            self.current_suitors, key=lambda suitor: self.preference_list.index(suitor.id)
+        )
         rejected = self.current_suitors - set([self.held])
         self.current_suitors = set([self.held])
 
@@ -68,7 +69,7 @@ class Suited:
 
 
 def stable_marriage(suitors, suiteds):
-    """ Construct a stable marriage between Suitors and Suiteds.
+    """Construct a stable marriage between Suitors and Suiteds.
 
     Arguments:
         suitors: a list of Suitor
@@ -95,7 +96,7 @@ def stable_marriage(suitors, suiteds):
 
 
 def verify_stable(suitors, suiteds, marriage):
-    """ Check that the assignment of suitors to suited is a stable marriage.
+    """Check that the assignment of suitors to suited is a stable marriage.
 
     Arguments:
         suitors: a list of Suitors
@@ -110,7 +111,8 @@ def verify_stable(suitors, suiteds, marriage):
 
     suited_to_suitor = dict((v, k) for (k, v) in marriage.items())
 
-    def precedes(L, item1, item2): return L.index(item1) < L.index(item2)
+    def precedes(L, item1, item2):
+        return L.index(item1) < L.index(item2)
 
     def suitor_prefers(suitor, suited):
         return precedes(suitor.preference_list, suited.id, marriage[suitor].id)
@@ -118,10 +120,12 @@ def verify_stable(suitors, suiteds, marriage):
     def suited_prefers(suited, suitor):
         return precedes(suited.preference_list, suitor.id, suited_to_suitor[suited].id)
 
-    for (suitor, suited) in itertools.product(suitors, suiteds):
-        if (suited != marriage[suitor]
-                and suitor_prefers(suitor, suited)
-                and suited_prefers(suited, suitor)):
+    for suitor, suited in itertools.product(suitors, suiteds):
+        if (
+            suited != marriage[suitor]
+            and suitor_prefers(suitor, suited)
+            and suited_prefers(suited, suitor)
+        ):
             return False, (suitor, suited)
 
     return True

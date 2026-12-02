@@ -11,8 +11,7 @@ def is_close(v1, v2):
 
 def assert_are_close(v1, v2):
     if not is_close(v1, v2):
-        fail("Expected {} to to be close to {}, but it wasn't".format(
-            v1, v2))
+        fail("Expected {} to to be close to {}, but it wasn't".format(v1, v2))
 
 
 def assert_iterables_are_close(s1, s2):

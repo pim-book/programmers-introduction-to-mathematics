@@ -73,8 +73,7 @@ def test_vertical_line_neq_line():
 
 def test_vertical_line_str():
     line = Line(Point(2, 5), slope=1)
-    assert_that(str(line)).is_equal_to(
-        "Line(point={}, slope=1)".format(line.point))
+    assert_that(str(line)).is_equal_to("Line(point={}, slope=1)".format(line.point))
     assert_that(repr(line)).is_equal_to(str(line))
 
 
@@ -154,7 +153,7 @@ def test_tangent_at_angled():
     circle = Circle(center=Point(1, 2), radius=2)
     sqrt3 = math.sqrt(3)
     point = Point(2, 2 + sqrt3)
-    expected_line = Line(point=point, slope=-1/sqrt3)
+    expected_line = Line(point=point, slope=-1 / sqrt3)
     assert_that(circle.tangent_at(point)).is_equal_to(expected_line)
 
 
@@ -166,15 +165,15 @@ def test_invert_in_circle_horizontal():
 
 
 def test_invert_in_circle_diagonal():
-    circle = Circle(center=Point(0, 0), radius=2 ** 0.5)
+    circle = Circle(center=Point(0, 0), radius=2**0.5)
     point = Point(2, 2)
-    expected_inverse = Point(1/2, 1/2)
+    expected_inverse = Point(1 / 2, 1 / 2)
     actual_inverse = circle.invert_point(point)
     assert_are_close(actual_inverse, expected_inverse)
 
 
 def test_invert_in_circle_center():
-    circle = Circle(center=Point(1, 2), radius=2 ** 0.5)
+    circle = Circle(center=Point(1, 2), radius=2**0.5)
     point = Point(1, 2)
     with pytest.raises(ValueError):
         circle.invert_point(point)
@@ -182,19 +181,18 @@ def test_invert_in_circle_center():
 
 def test_circle_through_points_unit_circle():
     reference_circle = Circle(Point(0, 0), 1)
-    p1 = Point(1/2, 1/2)
-    p2 = Point(1/2, -1/2)
+    p1 = Point(1 / 2, 1 / 2)
+    p2 = Point(1 / 2, -1 / 2)
 
-    expected_circle = Circle(Point(3/2, 0), (5/4) ** 0.5)
-    actual_circle = circle_through_points_perpendicular_to_circle(
-        p1, p2, reference_circle)
+    expected_circle = Circle(Point(3 / 2, 0), (5 / 4) ** 0.5)
+    actual_circle = circle_through_points_perpendicular_to_circle(p1, p2, reference_circle)
     assert_that(expected_circle).is_equal_to(actual_circle)
 
 
 def test_circle_through_points_diameter():
     reference_circle = Circle(Point(0, 0), 1)
-    p1 = Point(1/3, 1/4)
-    p2 = Point(-1/3, -1/4)
+    p1 = Point(1 / 3, 1 / 4)
+    p2 = Point(-1 / 3, -1 / 4)
 
     with pytest.raises(ValueError):
         circle_through_points_perpendicular_to_circle(p1, p2, reference_circle)
@@ -202,10 +200,8 @@ def test_circle_through_points_diameter():
 
 def test_rotate_around_origin_pi_over_3():
     angle = math.pi / 3
-    assert_are_close(Point(1 / 2, 3 ** 0.5 / 2),
-                     rotate_around_origin(angle, (1, 0)))
-    assert_are_close(Point(-3 ** 0.5 / 2, 1/2),
-                     rotate_around_origin(angle, (0, 1)))
+    assert_are_close(Point(1 / 2, 3**0.5 / 2), rotate_around_origin(angle, (1, 0)))
+    assert_are_close(Point(-(3**0.5) / 2, 1 / 2), rotate_around_origin(angle, (0, 1)))
 
 
 def test_circle_through_points_with_points_on_circle():
@@ -219,26 +215,22 @@ def test_circle_through_points_with_points_on_circle():
     p1 = Point(x, y1)
     p2 = Point(x, y2)
 
-    expected_circle = Circle(center=Point(
-        x=1.3416407864998734, y=0), radius=0.8944271909999155)
-    actual_circle = circle_through_points_perpendicular_to_circle(
-        p1, p2, reference_circle)
+    expected_circle = Circle(center=Point(x=1.3416407864998734, y=0), radius=0.8944271909999155)
+    actual_circle = circle_through_points_perpendicular_to_circle(p1, p2, reference_circle)
     assert_are_close(expected_circle.center, actual_circle.center)
     assert_are_close(expected_circle.radius, actual_circle.radius)
 
 
 def test_circle_through_points_with_one_point_on_circle():
     reference_circle = Circle(Point(0, 0), 1)
-    p1 = Point(1/2, 1/2)
-    p2 = Point(2/3, - math.sqrt(5) / 3)
+    p1 = Point(1 / 2, 1 / 2)
+    p2 = Point(2 / 3, -math.sqrt(5) / 3)
 
-    expected_circle = Circle(Point(3/2, 0), (5/4) ** 0.5)
-    actual_circle = circle_through_points_perpendicular_to_circle(
-        p1, p2, reference_circle)
+    expected_circle = Circle(Point(3 / 2, 0), (5 / 4) ** 0.5)
+    actual_circle = circle_through_points_perpendicular_to_circle(p1, p2, reference_circle)
     assert_are_close(expected_circle.center, actual_circle.center)
     assert_are_close(expected_circle.radius, actual_circle.radius)
-    actual_circle = circle_through_points_perpendicular_to_circle(
-        p2, p1, reference_circle)
+    actual_circle = circle_through_points_perpendicular_to_circle(p2, p1, reference_circle)
     assert_are_close(expected_circle.center, actual_circle.center)
     assert_are_close(expected_circle.radius, actual_circle.radius)
 
@@ -260,18 +252,19 @@ def test_circle_intersect_with_vertical_line():
     circle = Circle(Point(0, 0), 1)
     assert_iterables_are_close(
         circle.intersect_with_line(line),
-        set([
-            Point(math.cos(math.pi / 4), math.sin(math.pi / 4)),
-            Point(math.cos(math.pi / 4), -math.sin(math.pi / 4))
-        ]))
+        set(
+            [
+                Point(math.cos(math.pi / 4), math.sin(math.pi / 4)),
+                Point(math.cos(math.pi / 4), -math.sin(math.pi / 4)),
+            ]
+        ),
+    )
 
 
 def test_circle_intersect_with_vertical_tangent():
     line = VerticalLine.at_point(Point(-1, -1))
     circle = Circle(Point(0, 0), 1)
-    assert_iterables_are_close(
-        circle.intersect_with_line(line),
-        set([Point(-1, 0)]))
+    assert_iterables_are_close(circle.intersect_with_line(line), set([Point(-1, 0)]))
 
 
 def test_circle_intersect_with_vertical_line_empty():
@@ -285,19 +278,20 @@ def test_circle_intersect_with_line():
     circle = Circle(Point(0, 0), 1)
     assert_iterables_are_close(
         circle.intersect_with_line(line),
-        set([
-            Point(math.cos(math.pi / 4), math.sin(math.pi / 4)),
-            Point(-math.cos(math.pi / 4), -math.sin(math.pi / 4))
-        ]))
+        set(
+            [
+                Point(math.cos(math.pi / 4), math.sin(math.pi / 4)),
+                Point(-math.cos(math.pi / 4), -math.sin(math.pi / 4)),
+            ]
+        ),
+    )
 
 
 def test_circle_intersect_with_line_tangent():
     tangency_point = Point(math.cos(math.pi / 4), math.sin(math.pi / 4))
     line = Line(tangency_point + Point(-3, 3), -1)
     circle = Circle(Point(0, 0), 1)
-    assert_iterables_are_close(
-        circle.intersect_with_line(line),
-        set([tangency_point]))
+    assert_iterables_are_close(circle.intersect_with_line(line), set([tangency_point]))
 
 
 def test_circle_intersect_with_line_empty():
