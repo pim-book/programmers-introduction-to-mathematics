@@ -3,7 +3,7 @@ Poincare disk by uniform, regular polygons.
 """
 
 from collections import deque
-from collections import namedtuple
+from dataclasses import dataclass
 from geometry import Point
 from geometry import orientation
 from hyperbolic import PoincareDiskLine
@@ -12,10 +12,12 @@ from hyperbolic import compute_fundamental_triangle
 import svgwrite
 
 
-class TessellationConfiguration(
-    namedtuple("TessellationConfiguration", ["num_polygon_sides", "num_polygons_per_vertex"])
-):
-    def __init__(self, num_polygon_sides, num_polygons_per_vertex):
+@dataclass(frozen=True)
+class TessellationConfiguration:
+    num_polygon_sides: int
+    num_polygons_per_vertex: int
+
+    def __post_init__(self):
         if not self.is_hyperbolic():
             raise ValueError(
                 "Configuration {%s, %s} is not hyperbolic."
