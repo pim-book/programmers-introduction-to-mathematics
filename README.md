@@ -10,7 +10,7 @@ find a bug.
 To install the requirements and run the examples, using pip and virtualenv (Python's standard packaging tools):
 
 ```
-virtualenv -p python3 venv
+python -m virtualenv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
