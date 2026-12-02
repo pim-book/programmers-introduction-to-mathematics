@@ -21,7 +21,7 @@ def strip(L, elt):
     return L[: i + 1]
 
 
-class Polynomial(object):
+class Polynomial:
     """A class representing a polynomial as a list of coefficients with no
     trailing zeros.
 

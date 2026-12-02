@@ -120,9 +120,6 @@ class Line:
 
         return abs(self.slope - other.slope) < EPSILON and self.contains(other.point)
 
-    def __ne__(self, other):
-        return not self.__eq__(other)
-
     def __str__(self):
         return "Line(point={}, slope={})".format(self.point, self.slope)
 
