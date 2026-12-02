@@ -252,19 +252,17 @@ def test_circle_intersect_with_vertical_line():
     circle = Circle(Point(0, 0), 1)
     assert_iterables_are_close(
         circle.intersect_with_line(line),
-        set(
-            [
-                Point(math.cos(math.pi / 4), math.sin(math.pi / 4)),
-                Point(math.cos(math.pi / 4), -math.sin(math.pi / 4)),
-            ]
-        ),
+        {
+            Point(math.cos(math.pi / 4), math.sin(math.pi / 4)),
+            Point(math.cos(math.pi / 4), -math.sin(math.pi / 4)),
+        },
     )
 
 
 def test_circle_intersect_with_vertical_tangent():
     line = VerticalLine.at_point(Point(-1, -1))
     circle = Circle(Point(0, 0), 1)
-    assert_iterables_are_close(circle.intersect_with_line(line), set([Point(-1, 0)]))
+    assert_iterables_are_close(circle.intersect_with_line(line), {Point(-1, 0)})
 
 
 def test_circle_intersect_with_vertical_line_empty():
@@ -278,12 +276,10 @@ def test_circle_intersect_with_line():
     circle = Circle(Point(0, 0), 1)
     assert_iterables_are_close(
         circle.intersect_with_line(line),
-        set(
-            [
-                Point(math.cos(math.pi / 4), math.sin(math.pi / 4)),
-                Point(-math.cos(math.pi / 4), -math.sin(math.pi / 4)),
-            ]
-        ),
+        {
+            Point(math.cos(math.pi / 4), math.sin(math.pi / 4)),
+            Point(-math.cos(math.pi / 4), -math.sin(math.pi / 4)),
+        },
     )
 
 
@@ -291,7 +287,7 @@ def test_circle_intersect_with_line_tangent():
     tangency_point = Point(math.cos(math.pi / 4), math.sin(math.pi / 4))
     line = Line(tangency_point + Point(-3, 3), -1)
     circle = Circle(Point(0, 0), 1)
-    assert_iterables_are_close(circle.intersect_with_line(line), set([tangency_point]))
+    assert_iterables_are_close(circle.intersect_with_line(line), {tangency_point})
 
 
 def test_circle_intersect_with_line_empty():

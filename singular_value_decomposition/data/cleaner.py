@@ -20,7 +20,7 @@ def loadRaw(directory):
 def words():
     dirname = os.path.dirname(__file__)
     with open(os.path.join(dirname, "one-grams.txt"), "r") as infile:
-        return set([line.strip() for line in infile])
+        return {line.strip() for line in infile}
 
 
 # Extract a list of tokens from a cleaned string.

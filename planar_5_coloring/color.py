@@ -72,7 +72,7 @@ def planar_five_color(graph):
         # subset selection handles the merged w1, w2 with one assignment
         graph.vs[w["old_index"]]["color"] = w["color"]
 
-    neighbor_colors = set(w["color"] for w in v.neighbors())
+    neighbor_colors = {w["color"] for w in v.neighbors()}
     v["color"] = [j for j in colors if j not in neighbor_colors][0]
     return graph
 

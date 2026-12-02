@@ -210,12 +210,10 @@ class Circle(namedtuple("Circle", ["center", "radius"])):
                 return set()
 
             sqrt_disc = math.sqrt(discriminant)
-            return set(
-                [
-                    Point(x, c_y + sqrt_disc),
-                    Point(x, c_y - sqrt_disc),
-                ]
-            )
+            return {
+                Point(x, c_y + sqrt_disc),
+                Point(x, c_y - sqrt_disc),
+            }
         else:
             A = m**2 + 1
             B = 2 * (m * y - m * c_y - c_x - m**2 * x)
@@ -228,13 +226,11 @@ class Circle(namedtuple("Circle", ["center", "radius"])):
                 return set()
 
             sqrt_disc = math.sqrt(discriminant)
-            x_values = set(
-                [
-                    (-B + sqrt_disc) / (2 * A),
-                    (-B - sqrt_disc) / (2 * A),
-                ]
-            )
-            return set(Point(x, line.y_value(x)) for x in x_values)
+            x_values = {
+                (-B + sqrt_disc) / (2 * A),
+                (-B - sqrt_disc) / (2 * A),
+            }
+            return {Point(x, line.y_value(x)) for x in x_values}
 
 
 def distance(p1, p2):
