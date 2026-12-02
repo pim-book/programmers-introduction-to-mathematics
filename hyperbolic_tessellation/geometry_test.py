@@ -2,8 +2,19 @@ from assertpy import assert_that
 import math
 import pytest
 
-from geometry import *
-from testing import *
+from geometry import (
+    Circle,
+    Line,
+    Point,
+    VerticalLine,
+    are_close,
+    bounding_box_area,
+    circle_through_points_perpendicular_to_circle,
+    det3,
+    orientation,
+    rotate_around_origin,
+)
+from testing import assert_are_close, assert_iterables_are_close
 
 
 def test_are_close():

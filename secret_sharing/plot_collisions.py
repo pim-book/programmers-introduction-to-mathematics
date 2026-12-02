@@ -5,7 +5,7 @@ if __name__ == "__main__":
 
     import numpy as np
     import matplotlib.pyplot as plt
-    from interpolate import *
+    from interpolate import interpolate
 
     # Create a figure of size 8x6 points, 80 dots per inch
     plt.figure(figsize=(8, 8), dpi=80)

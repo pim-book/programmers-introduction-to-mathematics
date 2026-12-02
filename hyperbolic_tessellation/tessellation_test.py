@@ -3,8 +3,8 @@ from geometry import rotate_around_origin
 import math
 import pytest
 
-from tessellation import *
-from testing import *
+from tessellation import HyperbolicTessellation, TessellationConfiguration
+from testing import assert_iterables_are_close
 
 
 def test_valid_configuration():
