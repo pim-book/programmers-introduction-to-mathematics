@@ -155,7 +155,7 @@ class Node:
     @property
     def output(self):
         if self.cache.output is None:
-            raise Exception("Tried to query output not present in cache.")
+            raise RuntimeError("Tried to query output not present in cache.")
         return self.cache.output
 
     @property
@@ -300,7 +300,7 @@ class LinearNode(Node):
         arglen = len(self.arguments)
         if initial_weights:
             if len(initial_weights) != arglen:
-                raise Exception("Invalid initial_weights length {:d}".format(len(initial_weights)))
+                raise ValueError("Invalid initial_weights length {:d}".format(len(initial_weights)))
             self.weights = initial_weights
         else:
             # set the initial weights randomly, according to a heuristic distribution
