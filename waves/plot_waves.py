@@ -15,7 +15,7 @@ def plot_eigenvectors(eigensystem, markersize=6):
     x = numpy.arange(0, len(eigenvectors[0]), 1)
     fig = plt.figure()
     for val, vec, marker in zip(eigenvalues, eigenvectors, markers):
-        plt.plot(x, vec, marker=marker, markersize=markersize, label="λ = %G" % val)
+        plt.plot(x, vec, marker=marker, markersize=markersize, label=f"λ = {val:G}")
 
     plt.legend(bbox_to_anchor=(1.04, 0.5), loc="center left", borderaxespad=0)
     return fig
@@ -28,10 +28,10 @@ def create_and_save_plots(
     eigensystem = sorted_eigensystem(A)
     eigenvalues, eigenvectors = eigensystem
 
-    print("%s | %s" % ("eigenvalue", "eigenvector"))
+    print("eigenvalue | eigenvector")
     for val, vec in zip(eigenvalues, eigenvectors):
-        vec_str = ", ".join(["%5.2f" % entry for entry in vec])
-        print("%10.2f | %s" % (val, vec_str))
+        vec_str = ", ".join(f"{entry:5.2f}" for entry in vec)
+        print(f"{val:10.2f} | {vec_str}")
 
     fig1 = plot_eigenvectors(eigensystem)
     fig1.savefig(five_filename, bbox_inches="tight")

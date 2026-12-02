@@ -9,7 +9,7 @@ import os
 
 
 def load_1s_and_7s(filename):
-    print("Loading data {}...".format(filename))
+    print(f"Loading data {filename}...")
     examples = []
     with open(filename) as infile:
         for line in infile:
@@ -29,7 +29,7 @@ def print_example(example):
     for i, pixel in enumerate(example):
         if i % 28 == 0:
             print()
-        print("%4d" % int(pixel * 255), end="")
+        print(f"{int(pixel * 255):4d}", end="")
 
 
 def show_random_examples(network, test, n=5):
@@ -39,9 +39,7 @@ def show_random_examples(network, test, n=5):
         example, label = test[i]
         print_example(example)
         print(
-            "\nExample with label {} is predicted to have label {}".format(
-                label, network.evaluate(example)
-            )
+            f"\nExample with label {label} is predicted to have label {network.evaluate(example)}"
         )
 
 
@@ -88,19 +86,13 @@ def train_mnist(data_dirname, num_epochs=5):
         validation = train[:epoch_size]
         real_train = train[epoch_size : 2 * epoch_size]
 
-        print(
-            "Starting epoch of {} examples with {} validation".format(
-                len(real_train), len(validation)
-            )
-        )
+        print(f"Starting epoch of {len(real_train)} examples with {len(validation)} validation")
 
         network.train(real_train, max_steps=len(real_train))
 
-        print(
-            "Finished epoch. Validation error={:.3f}".format(network.error_on_dataset(validation))
-        )
+        print(f"Finished epoch. Validation error={network.error_on_dataset(validation):.3f}")
 
-    print("Test error={:.3f}".format(network.error_on_dataset(test)))
+    print(f"Test error={network.error_on_dataset(test):.3f}")
     show_random_examples(network, test)
     return network
 

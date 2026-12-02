@@ -51,7 +51,7 @@ class Point(NamedTuple):
         return (self - other).is_zero()
 
     def __str__(self):
-        return "Point(x={:.2f}, y={:.2f})".format(self.x, self.y)
+        return f"Point(x={self.x:.2f}, y={self.y:.2f})"
 
     def __repr__(self):
         return str(self)
@@ -124,7 +124,7 @@ class Line:
         return abs(self.slope - other.slope) < EPSILON and self.contains(other.point)
 
     def __str__(self):
-        return "Line(point={}, slope={})".format(self.point, self.slope)
+        return f"Line(point={self.point}, slope={self.slope})"
 
     def __repr__(self):
         return str(self)
@@ -327,8 +327,7 @@ def circle_through_points_perpendicular_to_circle(point1, point2, circle):
     detminor_1_1 = det3(remove_column(M, 0))
     if orientation(circle.center, point1, point2) == "collinear":
         raise ValueError(
-            "input points {} {} lie on a line with the "
-            "center of the circle {}".format(point1, point2, circle)
+            f"input points {point1} {point2} lie on a line with the center of the circle {circle}"
         )
 
     # detminor stands for "determinant of (matrix) minor"

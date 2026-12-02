@@ -40,7 +40,7 @@ def svd_1d(A, epsilon=1e-10):
         current_v = current_v / norm(current_v)
 
         if abs(np.dot(current_v, last_v)) > 1 - epsilon:
-            print("converged in {} iterations!".format(iterations))
+            print(f"converged in {iterations} iterations!")
             return current_v
 
 

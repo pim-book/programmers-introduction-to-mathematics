@@ -8,5 +8,5 @@ if __name__ == "__main__":
     for entry in data:
         allWords |= set(entry["words"])
 
-    print("{} unique words in all the stories".format(len(allWords)))
-    print("{} documents total".format(len(data)))
+    print(f"{len(allWords)} unique words in all the stories")
+    print(f"{len(data)} documents total")

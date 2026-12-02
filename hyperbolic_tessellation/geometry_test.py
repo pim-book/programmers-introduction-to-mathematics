@@ -85,7 +85,7 @@ def test_vertical_line_neq_line():
 
 def test_vertical_line_str():
     line = Line(Point(2, 5), slope=1)
-    assert_that(str(line)).is_equal_to("Line(point={}, slope=1)".format(line.point))
+    assert_that(str(line)).is_equal_to(f"Line(point={line.point}, slope=1)")
     assert_that(repr(line)).is_equal_to(str(line))
 
 
