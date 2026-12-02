@@ -30,7 +30,7 @@ class Suitor:
         return hash(self.id)
 
     def __repr__(self):
-        return "Suitor({})".format(self.id)
+        return f"Suitor({self.id})"
 
 
 class Suited:
@@ -65,7 +65,7 @@ class Suited:
         return hash(self.id)
 
     def __repr__(self):
-        return "Suited({})".format(self.id)
+        return f"Suited({self.id})"
 
 
 def stable_marriage(suitors, suiteds):

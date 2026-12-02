@@ -35,7 +35,7 @@ if __name__ == "__main__":
 
     p0 = points[0]
     plt.annotate(
-        "({}, {})".format(*p0),
+        f"({p0[0]}, {p0[1]})",
         xy=(p0[0], p0[1]),
         xytext=(p0[0], p0[1] - 1000),
         arrowprops=dict(facecolor="black", shrink=0.01),
@@ -43,7 +43,7 @@ if __name__ == "__main__":
 
     p1 = points[1]
     plt.annotate(
-        "({}, {})".format(*p1),
+        f"({p1[0]}, {p1[1]})",
         xy=(p1[0], p1[1]),
         xytext=(p1[0] - 1.5, p1[1] + 500),
         arrowprops=dict(facecolor="black", shrink=0.01),

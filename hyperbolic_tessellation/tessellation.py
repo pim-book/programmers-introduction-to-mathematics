@@ -20,8 +20,7 @@ class TessellationConfiguration:
     def __post_init__(self):
         if not self.is_hyperbolic():
             raise ValueError(
-                "Configuration {%s, %s} is not hyperbolic."
-                % (self.num_polygon_sides, self.num_polygons_per_vertex)
+                f"Configuration {{{self.num_polygon_sides}, {self.num_polygons_per_vertex}}} is not hyperbolic."
             )
 
     def is_hyperbolic(self):

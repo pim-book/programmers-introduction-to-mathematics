@@ -214,7 +214,7 @@ class InputNode(Node):
 
     def pretty_print(self, tabs=0):
         prefix = "  " * tabs
-        return "{}InputNode({}) output = {:.2f}".format(prefix, self.input_index, self.output)
+        return f"{prefix}InputNode({self.input_index}) output = {self.output:.2f}"
 
 
 class ReluNode(Node):
@@ -238,8 +238,8 @@ class ReluNode(Node):
 
     def pretty_print(self, tabs=0):
         prefix = "  " * tabs
-        return "{}Relu output={:.2f}\n{}\n".format(
-            prefix, self.output, self.arguments[0].pretty_print(tabs + 1)
+        return (
+            f"{prefix}Relu output={self.output:.2f}\n{self.arguments[0].pretty_print(tabs + 1)}\n"
         )
 
 
@@ -265,9 +265,7 @@ class SigmoidNode(Node):
 
     def pretty_print(self, tabs=0):
         prefix = "  " * tabs
-        return "{}Sigmoid output={:.2f}\n{}\n".format(
-            prefix, self.output, self.arguments[0].pretty_print(tabs + 1)
-        )
+        return f"{prefix}Sigmoid output={self.output:.2f}\n{self.arguments[0].pretty_print(tabs + 1)}\n"
 
 
 class ConstantNode(Node):
@@ -279,7 +277,7 @@ class ConstantNode(Node):
 
     def pretty_print(self, tabs=0):
         prefix = "  " * tabs
-        return "{}Constant(1)".format(prefix)
+        return f"{prefix}Constant(1)"
 
 
 class LinearNode(Node):
@@ -300,7 +298,7 @@ class LinearNode(Node):
         arglen = len(self.arguments)
         if initial_weights:
             if len(initial_weights) != arglen:
-                raise ValueError("Invalid initial_weights length {:d}".format(len(initial_weights)))
+                raise ValueError(f"Invalid initial_weights length {len(initial_weights):d}")
             self.weights = initial_weights
         else:
             # set the initial weights randomly, according to a heuristic distribution
@@ -331,10 +329,11 @@ class LinearNode(Node):
     def pretty_print(self, tabs=0):
         argument_strs = "\n".join(arg.pretty_print(tabs + 1) for arg in self.arguments)
         prefix = "  " * tabs
-        weights = ",".join(["%.2f" % w for w in self.weights])
-        gradient = ",".join(["%.2f" % w for w in self.global_parameter_gradient])
-        return "{}Linear weights={} gradient={} output={:.2f}\n{}\n".format(
-            prefix, weights, gradient, self.output, argument_strs
+        weights = ",".join(f"{w:.2f}" for w in self.weights)
+        gradient = ",".join(f"{w:.2f}" for w in self.global_parameter_gradient)
+        return (
+            f"{prefix}Linear weights={weights} gradient={gradient} output={self.output:.2f}\n"
+            f"{argument_strs}\n"
         )
 
 
@@ -417,7 +416,7 @@ class NeuralNetwork:
             self.backpropagation_step(inputs, label, self.step_size)
 
             if i % int(max_steps / 10) == 0:
-                print("{:2.1f}%".format(100 * i / max_steps))
+                print(f"{100 * i / max_steps:2.1f}%")
 
     def error_on_dataset(self, dataset):
         errors = 0

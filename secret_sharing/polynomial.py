@@ -67,7 +67,7 @@ class Polynomial:
     def __repr__(self):
         return " + ".join(
             [
-                "%s %s^%d" % (a, self.indeterminate, i) if i > 0 else "%s" % a
+                f"{a} {self.indeterminate}^{i}" if i > 0 else f"{a}"
                 for i, a in enumerate(self.coefficients)
             ]
         )
