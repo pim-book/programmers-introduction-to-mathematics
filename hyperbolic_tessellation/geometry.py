@@ -1,7 +1,7 @@
 """Euclidean geometry functions related to hyperbolic geometry."""
 
 import math
-from collections import namedtuple
+from typing import NamedTuple
 
 EPSILON = 1e-8
 
@@ -13,8 +13,11 @@ def are_close(points1, points2):
     return True
 
 
-class Point(namedtuple("Point", ["x", "y"])):
+class Point(NamedTuple):
     """A point class which doubles as a vector class."""
+
+    x: float
+    y: float
 
     def norm(self):
         return math.sqrt(inner_product(self, self))
@@ -157,7 +160,10 @@ class VerticalLine(Line):
         return isinstance(other, VerticalLine) and abs(self.point.x - other.point.x) < EPSILON
 
 
-class Circle(namedtuple("Circle", ["center", "radius"])):
+class Circle(NamedTuple):
+    center: Point
+    radius: float
+
     def contains(self, point):
         """Compute whether a point is on a Euclidean circle."""
         center, radius = (self.center, self.radius)
