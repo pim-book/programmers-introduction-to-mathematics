@@ -38,7 +38,7 @@ def test_make_document_term_matrix_empty():
     matrix, (index_to_word, index_to_document) = make_document_term_matrix([])
     assert_that(index_to_document).is_equal_to({})
     assert_that(index_to_word).is_equal_to({})
-    assert_that(matrix).is_equal_to(numpy.zeros((0, 0)))
+    assert_that(matrix).is_array_equal(numpy.zeros((0, 0)))
 
 
 def test_make_document_term_matrix():

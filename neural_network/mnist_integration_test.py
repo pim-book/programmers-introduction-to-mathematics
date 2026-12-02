@@ -14,7 +14,7 @@ def test_train_mnist():
     mnist_archive = os.path.join(test_dir, 'mnist', 'mnist.tar.gz')
 
     with tarfile.open(mnist_archive) as tar:
-        tar.extractall(tmpdir)
+        tar.extractall(tmpdir, filter='data')
 
     try:
         train_mnist(tmpdir, num_epochs=1)

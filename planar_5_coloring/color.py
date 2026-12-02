@@ -11,7 +11,7 @@ class NotPlanarError(Exception):
 def find_two_nonadjacent(graph, nodes):
     """ Return two vertices from nodes that are not adjacent. """
     for x, y in combinations(nodes, 2):
-        if not graph.are_connected(x, y):
+        if not graph.are_adjacent(x, y):
             return x, y
 
 

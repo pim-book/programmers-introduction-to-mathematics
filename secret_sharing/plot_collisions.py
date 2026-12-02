@@ -1,6 +1,6 @@
 if __name__ == "__main__":
     import matplotlib as mpl
-    mpl.use('TkAgg')
+    mpl.use('Agg')
 
     import numpy as np
     import matplotlib.pyplot as plt
