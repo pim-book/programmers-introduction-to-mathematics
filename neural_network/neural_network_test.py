@@ -246,3 +246,38 @@ def test_neural_network_backpropagation_step():
 
     # ∂E/∂w_i = [8, 16, -16], delta is [-4, -8, 8]
     assert_that(linear_node.weights).is_equal_to(new_weights)
+
+
+def test_neural_network_multilayer_backpropagation_step():
+    input_nodes = InputNode.make_input_nodes(1)
+    # bias: 0, weight: 2
+    linear_node_f = LinearNode(input_nodes, initial_weights=[0, 2])
+    # bias: 0, weight: 3
+    linear_node_h = LinearNode([linear_node_f], initial_weights=[0, 3])
+    error_node = L2ErrorNode(linear_node_h)
+    network = NeuralNetwork(linear_node_h, input_nodes, error_node=error_node)
+
+    example = [2]
+    label = 1
+    step_size = 0.5
+
+    # f(x) = 2x = 4, h(f(x)) = 3f(x) = 12, E = (12 - 1)^2 = 121
+    network.backpropagation_step(example, label, step_size=step_size)
+
+    # ∂E/∂E = 1, ∂E/∂h = 22
+    assert_that(error_node.global_gradient).is_equal_to(1)
+    assert_that(error_node.local_gradient).is_equal_to([22])
+
+    # ∂E/∂h = 22, ∂h/∂w_h = [1, 4], ∂E/∂w_h = [22, 88], w_h' = [-11, -41]
+    assert_that(linear_node_h.global_gradient).is_equal_to(22)
+    assert_that(linear_node_h.local_parameter_gradient).is_equal_to([1, 4])
+    assert_that(linear_node_h.global_parameter_gradient).is_equal_to([22, 88])
+    assert_that(linear_node_h.local_gradient).is_equal_to([0, 3])
+    assert_that(linear_node_h.parameters).is_equal_to([-11, -41])
+
+    # ∂E/∂f = (∂E/∂h)(∂h/∂f) = 22 * 3 = 66
+    # ∂f/∂w_f = [1, 2], ∂E/∂w_f = [66, 132], w_f' = [-33, -64]
+    assert_that(linear_node_f.global_gradient).is_equal_to(66)
+    assert_that(linear_node_f.local_parameter_gradient).is_equal_to([1, 2])
+    assert_that(linear_node_f.global_parameter_gradient).is_equal_to([66, 132])
+    assert_that(linear_node_f.parameters).is_equal_to([-33, -64])
