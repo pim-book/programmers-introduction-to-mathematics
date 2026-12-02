@@ -309,7 +309,7 @@ class LinearNode(Node):
         return sum(w * x.evaluate(inputs) for (w, x) in zip(self.weights, self.arguments))
 
     def compute_local_gradient(self):
-        return self.weights
+        return self.weights[:]
 
     def compute_local_parameter_gradient(self):
         return [arg.output for arg in self.arguments]
@@ -398,6 +398,8 @@ class NeuralNetwork:
 
     def backpropagation_step(self, inputs, label, step_size=None):
         self.compute_error(inputs, label)
+        # Compute all parameter gradients before mutating any parameters.
+        self.for_each(lambda node: node.global_parameter_gradient if node.has_parameters else None)
         self.for_each(lambda node: node.do_gradient_descent_step(step_size))
 
     def train(self, dataset, max_steps=10000):
