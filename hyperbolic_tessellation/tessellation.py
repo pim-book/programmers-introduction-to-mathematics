@@ -69,7 +69,7 @@ class RenderedCoords:
             return p * self.scaling_factor
 
 
-class HyperbolicTessellation(object):
+class HyperbolicTessellation:
     """A class representing a tessellation in the Poincare disk model.
 
     The model consists of the interior of a unit disk in the plane. Lines are
