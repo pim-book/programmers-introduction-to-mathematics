@@ -1,0 +1,16 @@
+[project]
+name = "programmers-introduction-to-mathematics"
+version = "0.1.0"
+description = "Code implementing the applications from A Programmer's Introduction to Mathematics"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+
+[tool.black]
+line-length = 100
+target-version = ["py313"]
+extend-exclude = "/(node_modules|__pycache__)/"
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules -v --cov-report term-missing --cov ."
+norecursedirs = ["data", "venv", "__pycache__", "node_modules"]

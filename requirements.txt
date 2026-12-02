@@ -1,9 +1,9 @@
 assertpy>=2.36.1
+black>=26.0.0,<27.0.0
 igraph>=1.0.0
 matplotlib>=3.10.0
 nltk>=3.9.0
 numpy>=2.1.0
-pycodestyle>=2.12.0
 pytest>=8.0.0
 pytest-cov>=6.0.0
 scipy>=1.14.0
