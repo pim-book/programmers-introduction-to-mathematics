@@ -11,6 +11,7 @@ from geometry import (
     bounding_box_area,
     circle_through_points_perpendicular_to_circle,
     det3,
+    distance,
     orientation,
     rotate_around_origin,
 )
@@ -333,3 +334,8 @@ def test_orientation_collinear():
 def test_det3_error():
     with pytest.raises(ValueError):
         det3([])
+
+
+def test_distance():
+    assert_that(distance(Point(1, 2), Point(1, 2))).is_close_to(0.0, 1e-8)
+    assert_that(distance(Point(1, 2), Point(4, 6))).is_close_to(5.0, 1e-8)

@@ -235,7 +235,7 @@ class Circle(namedtuple("Circle", ["center", "radius"])):
 
 def distance(p1, p2):
     """Compute the usual Euclidean plane distance between two points."""
-    return math.sqrt((p1[0] - p2[0]) ** 2 + (p1[1] + p2[1]) ** 2)
+    return math.dist(p1, p2)
 
 
 def det3(A):
