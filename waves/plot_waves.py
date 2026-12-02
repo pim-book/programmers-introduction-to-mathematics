@@ -5,7 +5,7 @@ mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy
 
-from waves import *
+from waves import bead_matrix, sorted_eigensystem
 
 markers = ["o", "v", "s", "+", "x", "d", "p", "*"]
 

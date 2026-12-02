@@ -1,5 +1,5 @@
-from polynomial import *
-from interpolate import *
+from polynomial import Polynomial
+from interpolate import interpolate
 
 f = Polynomial([109, -55, 271])
 for i in range(1, 6):

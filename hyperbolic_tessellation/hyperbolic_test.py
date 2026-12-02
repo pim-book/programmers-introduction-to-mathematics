@@ -1,10 +1,10 @@
 from assertpy import assert_that
-from geometry import Point
+from geometry import Line, Point
 from tessellation import TessellationConfiguration
 import math
 
-from hyperbolic import *
-from testing import *
+from hyperbolic import PoincareDiskLine, PoincareDiskModel, compute_fundamental_triangle
+from testing import assert_are_close, assert_iterables_are_close
 
 
 def test_fundamental_triangle():
