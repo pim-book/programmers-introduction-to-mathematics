@@ -25,8 +25,8 @@ def single_linear_relu_network(node_count, initial_weights):
 
 def test_node_missing_output():
     node = Node()
-    with pytest.raises(Exception):
-        node.output
+    with pytest.raises(RuntimeError):
+        _ = node.output
 
 
 def test_cache_repr():
@@ -50,10 +50,9 @@ def test_cache_repr():
 
 def test_linear_node_bad_initialization():
     input_nodes = InputNode.make_input_nodes(3)
-    inputs = [1, 2, 3]
     initial_weights = [4, 3, 2, 1, 1]
-    with pytest.raises(Exception):
-        linear_node = LinearNode(input_nodes, initial_weights=initial_weights)
+    with pytest.raises(ValueError):
+        LinearNode(input_nodes, initial_weights=initial_weights)
 
 
 def test_sigmoid_node_empty_parameters():
