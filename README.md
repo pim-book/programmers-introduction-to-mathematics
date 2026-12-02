@@ -1,6 +1,6 @@
 # A Programmer's Introduction to Mathematics
 
-[![CI](https://github.com/pim-book/programmers-introduction-to-mathematics/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/pim-book/programmers-introduction-to-mathematics/actions/workflows/ci.yml) [![Coverage Status](https://coveralls.io/repos/github/pim-book/programmers-introduction-to-mathematics/badge.svg?branch=master)](https://coveralls.io/github/pim-book/programmers-introduction-to-mathematics?branch=master) [![Language grade: Python](https://img.shields.io/lgtm/grade/python/g/pim-book/programmers-introduction-to-mathematics.svg?logo=lgtm&logoWidth=18)](https://lgtm.com/projects/g/pim-book/programmers-introduction-to-mathematics/context:python)
+[![CI](https://github.com/pim-book/programmers-introduction-to-mathematics/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/pim-book/programmers-introduction-to-mathematics/actions/workflows/ci.yml) [![Coverage Status](https://coveralls.io/repos/github/pim-book/programmers-introduction-to-mathematics/badge.svg?branch=master)](https://coveralls.io/github/pim-book/programmers-introduction-to-mathematics?branch=master)
 
 This repository contains the code implementing the applications from each
 chapter of [A Programmer's Introduction to Mathematics](https://pimbook.org).
@@ -29,6 +29,6 @@ pytest --cov-report html:cov_html  --cov-report annotate:cov_annotate --cov
 To build and run the code in the repository with docker, run
 
 ```
-docker build -t pimbook -f Dockerfile . 
-docker run -it --name pimbook pimbook:latest 
+docker build -t pimbook -f Dockerfile .
+docker run -it --name pimbook pimbook:latest
 ```
