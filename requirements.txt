@@ -1,10 +1,10 @@
 assertpy>=2.36.1
-black>=26.0.0,<27.0.0
+black>=26.10.1,<27.0.0
 igraph>=1.0.0
-matplotlib>=3.10.0
-nltk>=3.9.0
-numpy>=2.1.0
-pytest>=8.0.0
-pytest-cov>=6.0.0
-scipy>=1.14.0
+matplotlib>=3.11.2
+nltk>=3.10.4
+numpy>=2.5.5
+pytest>=9.2.0
+pytest-cov>=7.1.0
+scipy>=1.18.1
 svgwrite>=1.4.3
