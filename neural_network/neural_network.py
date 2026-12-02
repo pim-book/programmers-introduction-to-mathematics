@@ -372,7 +372,7 @@ class NeuralNetwork:
 
     def for_each(self, func):
         """Walk the graph and apply func to each node."""
-        nodes_to_process = set([self.error_node])
+        nodes_to_process = {self.error_node}
         processed = set()
 
         while nodes_to_process:

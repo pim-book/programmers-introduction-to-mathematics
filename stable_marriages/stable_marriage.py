@@ -50,8 +50,8 @@ class Suited:
         self.held = min(
             self.current_suitors, key=lambda suitor: self.preference_list.index(suitor.id)
         )
-        rejected = self.current_suitors - set([self.held])
-        self.current_suitors = set([self.held])
+        rejected = self.current_suitors - {self.held}
+        self.current_suitors = {self.held}
 
         return rejected
 
@@ -92,7 +92,7 @@ def stable_marriage(suitors, suiteds):
         for suitor in unassigned:
             suitor.post_rejection()  # have some ice cream
 
-    return dict([(suited.held, suited) for suited in suiteds])
+    return {suited.held: suited for suited in suiteds}
 
 
 def verify_stable(suitors, suiteds, marriage):
@@ -109,7 +109,7 @@ def verify_stable(suitors, suiteds, marriage):
         to the claim that the marriage is stable.
     """
 
-    suited_to_suitor = dict((v, k) for (k, v) in marriage.items())
+    suited_to_suitor = {v: k for k, v in marriage.items()}
 
     def precedes(L, item1, item2):
         return L.index(item1) < L.index(item2)

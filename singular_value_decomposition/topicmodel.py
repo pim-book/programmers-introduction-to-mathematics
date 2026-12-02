@@ -54,7 +54,7 @@ def make_document_term_matrix(documents):
         in story j.
     """
     words = all_words(documents)
-    word_to_index = dict((word, i) for i, word in enumerate(words))
+    word_to_index = {word: i for i, word in enumerate(words)}
     index_to_word = dict(enumerate(words))
     index_to_document = dict(enumerate(documents))
 
