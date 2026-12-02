@@ -16,19 +16,19 @@ if __name__ == "__main__":
 
     f = interpolate(points + [(0.0, 533.0)])
     x = np.linspace(-1.0, 6.0, 256, endpoint=True)
-    y = np.array([f.evaluateAt(p) for p in x])
+    y = np.array([f.evaluate_at(p) for p in x])
     plt.plot(x, y, color="black", linewidth=3.0, linestyle="-")
 
     f = interpolate(points + [(0.0, 2000.0)])
-    y = np.array([f.evaluateAt(p) for p in x])
+    y = np.array([f.evaluate_at(p) for p in x])
     plt.plot(x, y, color="black", linewidth=3.0, linestyle="-.")
 
     f = interpolate(points + [(0.0, 5000.0)])
-    y = np.array([f.evaluateAt(p) for p in x])
+    y = np.array([f.evaluate_at(p) for p in x])
     plt.plot(x, y, color="black", linewidth=3.0, linestyle=":")
 
     f = interpolate(points + [(0.0, 7500.0)])
-    y = np.array([f.evaluateAt(p) for p in x])
+    y = np.array([f.evaluate_at(p) for p in x])
     plt.plot(x, y, color="black", linewidth=3.0, linestyle="--")
 
     plt.scatter(*zip(*points), zorder=10)
