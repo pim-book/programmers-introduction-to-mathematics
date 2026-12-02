@@ -3,7 +3,9 @@
 __pycache__/
 *pytest_cache*
 venv
+.venv
 .coverage
+coverage.xml
 cov_annotate/
 cov_html/
 node_modules/

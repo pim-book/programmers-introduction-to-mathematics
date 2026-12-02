@@ -11,6 +11,24 @@ line-length = 100
 target-version = ["py313", "py314", "py315"]
 extend-exclude = "/(node_modules|__pycache__)/"
 
-[tool.pytest.ini_options]
-addopts = "--doctest-modules -v --cov-report term-missing --cov ."
-norecursedirs = ["data", "venv", "__pycache__", "node_modules"]
+[tool.pytest]
+minversion = "9.0"
+addopts = ["--doctest-modules", "-v", "--cov-report=term-missing", "--cov=."]
+norecursedirs = ["data", "venv", ".venv", "__pycache__", "node_modules"]
+
+[tool.coverage.run]
+omit = [
+    "venv/*",
+    ".venv/*",
+    "__pycache__/*",
+    "*test.py",
+    "*testing.py",
+    "singular_value_decomposition/data/*",
+]
+
+[tool.coverage.report]
+exclude_also = [
+    "def __repr__",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
