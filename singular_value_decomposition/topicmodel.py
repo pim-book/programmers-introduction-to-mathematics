@@ -81,8 +81,8 @@ def all_words(documents):
 
 
 def load(filename="all_stories.json"):
-    with open(filename, "r") as infile:
-        return json.loads(infile.read())
+    with open(filename) as infile:
+        return json.load(infile)
 
 
 def cluster_stories(documents, k=10):

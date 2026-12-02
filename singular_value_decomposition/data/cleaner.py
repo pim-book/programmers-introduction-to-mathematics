@@ -11,7 +11,7 @@ def loadRaw(directory):
 
     for filename in os.listdir(directory):
         if filename[-3:] == "txt":
-            with open(os.path.join(directory, filename), "r") as infile:
+            with open(os.path.join(directory, filename)) as infile:
                 documents[filename] = infile.read()
 
     return documents
@@ -19,7 +19,7 @@ def loadRaw(directory):
 
 def words():
     dirname = os.path.dirname(__file__)
-    with open(os.path.join(dirname, "one-grams.txt"), "r") as infile:
+    with open(os.path.join(dirname, "one-grams.txt")) as infile:
         return {line.strip() for line in infile}
 
 
@@ -73,7 +73,7 @@ def process(output_filename="all_stories.json"):
 
     print("Writing to disk...")
     with open(os.path.join(dirname, output_filename), "w") as outfile:
-        outfile.write(json.dumps(documents))
+        json.dump(documents, outfile)
 
     print("Done!")
 
