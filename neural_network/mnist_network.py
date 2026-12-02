@@ -11,7 +11,7 @@ import os
 def load_1s_and_7s(filename):
     print("Loading data {}...".format(filename))
     examples = []
-    with open(filename, "r") as infile:
+    with open(filename) as infile:
         for line in infile:
             if line[0] in ["1", "7"]:
                 tokens = [int(x) for x in line.split(",")]

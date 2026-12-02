@@ -1,8 +1,8 @@
 if __name__ == "__main__":
     import json
 
-    with open("all_stories.json", "r") as infile:
-        data = json.loads(infile.read())
+    with open("all_stories.json") as infile:
+        data = json.load(infile)
 
     allWords = set()
     for entry in data:
