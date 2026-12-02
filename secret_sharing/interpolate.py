@@ -20,7 +20,7 @@ def single_term(points, i):
     Returns:
       A Polynomial instance containing the desired product.
     """
-    the_term = Polynomial([1.])
+    the_term = Polynomial([1.0])
     xi, yi = points[i]
 
     for j, p in enumerate(points):
@@ -50,11 +50,11 @@ def single_term(points, i):
 def interpolate(points):
     """Return the unique polynomial of degree at most n passing through the given n+1 points."""
     if len(points) == 0:
-        raise ValueError('Must provide at least one point.')
+        raise ValueError("Must provide at least one point.")
 
     x_values = [p[0] for p in points]
     if len(set(x_values)) < len(x_values):
-        raise ValueError('Not all x values are distinct.')
+        raise ValueError("Not all x values are distinct.")
 
     terms = [single_term(points, i) for i in range(0, len(points))]
     return sum(terms, ZERO)

@@ -13,12 +13,14 @@ import svgwrite
 
 
 class TessellationConfiguration(
-        namedtuple('TessellationConfiguration',
-                   ['num_polygon_sides', 'num_polygons_per_vertex'])):
+    namedtuple("TessellationConfiguration", ["num_polygon_sides", "num_polygons_per_vertex"])
+):
     def __init__(self, num_polygon_sides, num_polygons_per_vertex):
         if not self.is_hyperbolic():
-            raise ValueError("Configuration {%s, %s} is not hyperbolic." %
-                             (self.num_polygon_sides, self.num_polygons_per_vertex))
+            raise ValueError(
+                "Configuration {%s, %s} is not hyperbolic."
+                % (self.num_polygon_sides, self.num_polygons_per_vertex)
+            )
 
     def is_hyperbolic(self):
         return (self.num_polygon_sides - 2) * (self.num_polygons_per_vertex - 2) > 4
@@ -37,8 +39,7 @@ class PolygonSet(set):
 
     def _canonicalize(self, points):
         return frozenset(
-            Point(round(p.x, self.PRECISION), round(p.y, self.PRECISION))
-            for p in points
+            Point(round(p.x, self.PRECISION), round(p.y, self.PRECISION)) for p in points
         )
 
     def add_polygon(self, points):
@@ -82,12 +83,10 @@ class HyperbolicTessellation(object):
 
         # compute the vertices of the center polygon via reflection
         self.center_polygon = self.compute_center_polygon()
-        self.tessellated_polygons = self.tessellate(
-            max_polygon_count=max_polygon_count)
+        self.tessellated_polygons = self.tessellate(max_polygon_count=max_polygon_count)
 
     def compute_center_polygon(self):
-        center, top_vertex, x_axis_vertex = compute_fundamental_triangle(
-            self.configuration)
+        center, top_vertex, x_axis_vertex = compute_fundamental_triangle(self.configuration)
         p = self.configuration.num_polygon_sides
 
         """The center polygon's first vertex is the top vertex (the one that
@@ -119,8 +118,7 @@ class HyperbolicTessellation(object):
             if processed.contains_polygon(polygon):
                 continue
 
-            edges = [(polygon[i], polygon[(i + 1) % len(polygon)])
-                     for i in range(len(polygon))]
+            edges = [(polygon[i], polygon[(i + 1) % len(polygon)]) for i in range(len(polygon))]
             for u, v in edges:
                 line = self.disk_model.line_through(u, v)
                 reflected_polygon = [line.reflect(p) for p in polygon]
@@ -139,18 +137,18 @@ class HyperbolicTessellation(object):
         self.transformer = RenderedCoords(canvas_width)
         self.dwg = svgwrite.Drawing(filename=filename, debug=False)
 
-        self.dwg.fill(color='white', opacity=0)
+        self.dwg.fill(color="white", opacity=0)
         boundary_circle = self.dwg.circle(
             center=self.transformer.in_rendered_coords(self.disk_model.center),
             r=self.transformer.in_rendered_coords(self.disk_model.radius),
-            id='boundary_circle',
-            stroke='black',
-            stroke_width=1)
-        boundary_circle.fill(color='white', opacity=0)
+            id="boundary_circle",
+            stroke="black",
+            stroke_width=1,
+        )
+        boundary_circle.fill(color="white", opacity=0)
         self.dwg.add(boundary_circle)
 
-        polygon_group = self.dwg.add(self.dwg.g(
-            id='polygons', stroke='blue', stroke_width=1))
+        polygon_group = self.dwg.add(self.dwg.g(id="polygons", stroke="blue", stroke_width=1))
         for polygon in self.tessellated_polygons:
             self.render_polygon(polygon, polygon_group)
 
@@ -159,27 +157,27 @@ class HyperbolicTessellation(object):
     def render_polygon(self, polygon, group):
         arcs_group = group.add(self.dwg.g())
 
-        edges = [(polygon[i], polygon[(i + 1) % len(polygon)])
-                 for i in range(len(polygon))]
+        edges = [(polygon[i], polygon[(i + 1) % len(polygon)]) for i in range(len(polygon))]
 
-        for (p, q) in edges:
+        for p, q in edges:
             line = self.disk_model.line_through(p, q)
             if isinstance(line, PoincareDiskLine):
                 self.render_arc(arcs_group, line, p, q)
             else:
                 line = self.dwg.line(
-                    self.transformer.in_rendered_coords(p),
-                    self.transformer.in_rendered_coords(q))
+                    self.transformer.in_rendered_coords(p), self.transformer.in_rendered_coords(q)
+                )
                 arcs_group.add(line)
 
     def render_arc(self, group, line, from_point, to_point):
-        use_positive_angle_dir = orientation(
-            from_point, to_point, self.disk_model.center) == 'counterclockwise'
+        use_positive_angle_dir = (
+            orientation(from_point, to_point, self.disk_model.center) == "counterclockwise"
+        )
 
         p1 = self.transformer.in_rendered_coords(from_point)
         p2 = self.transformer.in_rendered_coords(to_point)
         r = self.transformer.in_rendered_coords(line.radius)
-        path = self.dwg.path('m')
+        path = self.dwg.path("m")
 
         path.push(p1)
         path.push_arc(
@@ -187,7 +185,8 @@ class HyperbolicTessellation(object):
             rotation=0,
             r=r,
             large_arc=False,
-            angle_dir='+' if use_positive_angle_dir else '-',
-            absolute=True)
+            angle_dir="+" if use_positive_angle_dir else "-",
+            absolute=True,
+        )
 
         group.add(path)

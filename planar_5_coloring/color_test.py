@@ -8,7 +8,7 @@ from color import planar_five_color
 
 
 def improperly_colored(G, e):
-    return G.vs[e.source]['color'] == G.vs[e.target]['color']
+    return G.vs[e.source]["color"] == G.vs[e.target]["color"]
 
 
 def properly_colored(G):
@@ -18,13 +18,13 @@ def properly_colored(G):
 def test_five_node_empty_graph():
     G = igraph.Graph(n=5)
     planar_five_color(G)
-    assert_that(G.vs['color']).is_equal_to([0, 1, 2, 3, 4])
+    assert_that(G.vs["color"]).is_equal_to([0, 1, 2, 3, 4])
 
 
 def test_three_node_empty_graph():
     G = igraph.Graph(n=3)
     planar_five_color(G)
-    assert_that(G.vs['color']).is_equal_to([0, 1, 2])
+    assert_that(G.vs["color"]).is_equal_to([0, 1, 2])
 
 
 def test_color_with_degree_four_node():
@@ -46,17 +46,38 @@ def test_merge_map():
 
 def test_color_five_regular_planar_graph():
     G = igraph.Graph(n=12)
-    flower = [(0, 1), (0, 2), (0, 3), (0, 4), (0, 5),
-              (1, 2), (1, 5), (1, 6), (1, 7),
-              (2, 3), (2, 7), (2, 8),
-              (3, 4), (3, 8), (3, 9),
-              (4, 5), (4, 9), (4, 10),
-              (5, 6), (5, 10),
-              (6, 7), (6, 10), (6, 11),
-              (7, 8), (7, 11),
-              (8, 9), (8, 11),
-              (9, 10), (9, 11),
-              (10, 11)]
+    flower = [
+        (0, 1),
+        (0, 2),
+        (0, 3),
+        (0, 4),
+        (0, 5),
+        (1, 2),
+        (1, 5),
+        (1, 6),
+        (1, 7),
+        (2, 3),
+        (2, 7),
+        (2, 8),
+        (3, 4),
+        (3, 8),
+        (3, 9),
+        (4, 5),
+        (4, 9),
+        (4, 10),
+        (5, 6),
+        (5, 10),
+        (6, 7),
+        (6, 10),
+        (6, 11),
+        (7, 8),
+        (7, 11),
+        (8, 9),
+        (8, 11),
+        (9, 10),
+        (9, 11),
+        (10, 11),
+    ]
 
     G.add_edges(flower)
     planar_five_color(G)

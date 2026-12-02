@@ -3,7 +3,6 @@
 import math
 from collections import namedtuple
 
-
 EPSILON = 1e-8
 
 
@@ -14,7 +13,7 @@ def are_close(points1, points2):
     return True
 
 
-class Point(namedtuple('Point', ['x', 'y'])):
+class Point(namedtuple("Point", ["x", "y"])):
     """A point class which doubles as a vector class."""
 
     def norm(self):
@@ -29,9 +28,7 @@ class Point(namedtuple('Point', ['x', 'y'])):
         normalized_w = w.normalized()
         signedLength = inner_product(self, normalized_w)
 
-        return Point(
-            normalized_w.x * signedLength,
-            normalized_w.y * signedLength)
+        return Point(normalized_w.x * signedLength, normalized_w.y * signedLength)
 
     def __add__(self, other):
         x, y = other
@@ -51,7 +48,7 @@ class Point(namedtuple('Point', ['x', 'y'])):
         return (self - other).is_zero()
 
     def __str__(self):
-        return 'Point(x={:.2f}, y={:.2f})'.format(self.x, self.y)
+        return "Point(x={:.2f}, y={:.2f})".format(self.x, self.y)
 
     def __repr__(self):
         return str(self)
@@ -82,8 +79,9 @@ class Line:
             return line.intersect_with(self)
 
         if self == line:
-            raise ValueError("Can't intersect two identical lines; "
-                             "solution is not a single point.")
+            raise ValueError(
+                "Can't intersect two identical lines; " "solution is not a single point."
+            )
 
         if abs(self.slope) < EPSILON and abs(line.slope) < EPSILON:
             raise ValueError("Can't intersect two horizontal lines.")
@@ -91,8 +89,7 @@ class Line:
         x1, y1, slope1 = self.point.x, self.point.y, self.slope
         x2, y2, slope2 = line.point.x, line.point.y, line.slope
 
-        intersection_x = ((slope1 * x1 - slope2 * x2 + y2 - y1)
-                          / (slope1 - slope2))
+        intersection_x = (slope1 * x1 - slope2 * x2 + y2 - y1) / (slope1 - slope2)
         intersection_y = y1 + slope1 * (intersection_x - x1)
 
         return Point(intersection_x, intersection_y)
@@ -121,17 +118,13 @@ class Line:
         if isinstance(other, VerticalLine):
             return other.__eq__(self)
 
-        return (
-            abs(self.slope - other.slope) < EPSILON
-            and self.contains(other.point)
-        )
+        return abs(self.slope - other.slope) < EPSILON and self.contains(other.point)
 
     def __ne__(self, other):
         return not self.__eq__(other)
 
     def __str__(self):
-        return "Line(point={}, slope={})".format(
-            self.point, self.slope)
+        return "Line(point={}, slope={})".format(self.point, self.slope)
 
     def __repr__(self):
         return str(self)
@@ -157,27 +150,21 @@ class VerticalLine(Line):
         Raise an exception if they do not intersect or if they are the same line.
         """
         if isinstance(line, VerticalLine):
-            raise ValueError("Can't intersect two vertical lines; "
-                             "solution is either empty or not a point.")
+            raise ValueError(
+                "Can't intersect two vertical lines; " "solution is either empty or not a point."
+            )
 
         return Point(self.point.x, line.y_value(self.point.x))
 
     def __eq__(self, other):
-        return (
-            isinstance(other, VerticalLine)
-            and abs(self.point.x - other.point.x) < EPSILON
-        )
+        return isinstance(other, VerticalLine) and abs(self.point.x - other.point.x) < EPSILON
 
 
-class Circle(namedtuple('Circle', ['center', 'radius'])):
+class Circle(namedtuple("Circle", ["center", "radius"])):
     def contains(self, point):
         """Compute whether a point is on a Euclidean circle."""
         center, radius = (self.center, self.radius)
-        return abs(
-            (point.x - center.x) ** 2
-            + (point.y - center.y) ** 2
-            - radius ** 2
-        ) < EPSILON
+        return abs((point.x - center.x) ** 2 + (point.y - center.y) ** 2 - radius**2) < EPSILON
 
     def tangent_at(self, point):
         """Compute the tangent line to a circle at a point.
@@ -204,11 +191,10 @@ class Circle(namedtuple('Circle', ['center', 'radius'])):
         square_norm = (x - center.x) ** 2 + (y - center.y) ** 2
 
         if math.sqrt(square_norm) < EPSILON:
-            raise ValueError(
-                "Can't invert the center of a circle in that same circle.")
+            raise ValueError("Can't invert the center of a circle in that same circle.")
 
-        x_inverted = center.x + radius ** 2 * (x - center.x) / square_norm
-        y_inverted = center.y + radius ** 2 * (y - center.y) / square_norm
+        x_inverted = center.x + radius**2 * (x - center.x) / square_norm
+        y_inverted = center.y + radius**2 * (y - center.y) / square_norm
         return Point(x_inverted, y_inverted)
 
     def intersect_with_line(self, line):
@@ -219,7 +205,7 @@ class Circle(namedtuple('Circle', ['center', 'radius'])):
         x, y = line.point.x, line.point.y
         c_x, c_y, r = self.center.x, self.center.y, self.radius
         if isinstance(line, VerticalLine):
-            discriminant = r ** 2 - (x - c_x)**2
+            discriminant = r**2 - (x - c_x) ** 2
             if abs(discriminant) < EPSILON:
                 discriminant = 0
 
@@ -227,17 +213,16 @@ class Circle(namedtuple('Circle', ['center', 'radius'])):
                 return set()
 
             sqrt_disc = math.sqrt(discriminant)
-            return set([
-                Point(x, c_y + sqrt_disc),
-                Point(x, c_y - sqrt_disc),
-            ])
-        else:
-            A = m ** 2 + 1
-            B = 2 * (m * y - m * c_y - c_x - m ** 2 * x)
-            C = (
-                c_x ** 2 + (m * x) ** 2 + (y - c_y) ** 2
-                - 2 * m * x * y + 2 * m * x * c_y - r ** 2
+            return set(
+                [
+                    Point(x, c_y + sqrt_disc),
+                    Point(x, c_y - sqrt_disc),
+                ]
             )
+        else:
+            A = m**2 + 1
+            B = 2 * (m * y - m * c_y - c_x - m**2 * x)
+            C = c_x**2 + (m * x) ** 2 + (y - c_y) ** 2 - 2 * m * x * y + 2 * m * x * c_y - r**2
             discriminant = B * B - 4 * A * C
             if abs(discriminant) < EPSILON:
                 discriminant = 0
@@ -246,13 +231,13 @@ class Circle(namedtuple('Circle', ['center', 'radius'])):
                 return set()
 
             sqrt_disc = math.sqrt(discriminant)
-            x_values = set([
-                (-B + sqrt_disc) / (2 * A),
-                (-B - sqrt_disc) / (2 * A),
-            ])
-            return set(
-                Point(x, line.y_value(x)) for x in x_values
+            x_values = set(
+                [
+                    (-B + sqrt_disc) / (2 * A),
+                    (-B - sqrt_disc) / (2 * A),
+                ]
             )
+            return set(Point(x, line.y_value(x)) for x in x_values)
 
 
 def distance(p1, p2):
@@ -273,10 +258,7 @@ def det3(A):
 
 
 def remove_column(A, removed_col_index):
-    return [
-        [entry for j, entry in enumerate(row) if j != removed_col_index]
-        for row in A
-    ]
+    return [[entry for j, entry in enumerate(row) if j != removed_col_index] for row in A]
 
 
 def orientation(a, b, c):
@@ -288,12 +270,12 @@ def orientation(a, b, c):
     c_x, c_y = c
     value = (b_x - a_x) * (c_y - a_y) - (c_x - a_x) * (b_y - a_y)
 
-    if (value > EPSILON):
-        return 'counterclockwise'
-    elif (value < -EPSILON):
-        return 'clockwise'
+    if value > EPSILON:
+        return "counterclockwise"
+    elif value < -EPSILON:
+        return "clockwise"
     else:
-        return 'collinear'
+        return "collinear"
 
 
 def circle_through_points_perpendicular_to_circle(point1, point2, circle):
@@ -317,8 +299,7 @@ def circle_through_points_perpendicular_to_circle(point1, point2, circle):
     """
     if circle.contains(point1):
         if circle.contains(point2):
-            circle_center = intersection_of_common_tangents(
-                circle, point1, point2)
+            circle_center = intersection_of_common_tangents(circle, point1, point2)
             radius = distance(circle_center, point1)
             return Circle(circle_center, radius)
 
@@ -327,8 +308,8 @@ def circle_through_points_perpendicular_to_circle(point1, point2, circle):
         point3 = circle.invert_point(point1)
 
     def row(point):
-        (x, y) = point
-        return [x ** 2 + y ** 2, x, y, 1]
+        x, y = point
+        return [x**2 + y**2, x, y, 1]
 
     """The equation for the center of the circle passing through three points
     is given by the ratios of determinants of a cleverly chosen matrix. This
@@ -346,8 +327,10 @@ def circle_through_points_perpendicular_to_circle(point1, point2, circle):
 
     detminor_1_1 = det3(remove_column(M, 0))
     if orientation(circle.center, point1, point2) == "collinear":
-        raise ValueError("input points {} {} lie on a line with the "
-                         "center of the circle {}".format(point1, point2, circle))
+        raise ValueError(
+            "input points {} {} lie on a line with the "
+            "center of the circle {}".format(point1, point2, circle)
+        )
 
     # detminor stands for "determinant of (matrix) minor"
     detminor_1_2 = det3(remove_column(M, 1))
@@ -356,11 +339,7 @@ def circle_through_points_perpendicular_to_circle(point1, point2, circle):
 
     circle_center_x = 0.5 * detminor_1_2 / detminor_1_1
     circle_center_y = -0.5 * detminor_1_3 / detminor_1_1
-    circle_radius = (
-        circle_center_x ** 2
-        + circle_center_y ** 2
-        + detminor_1_4 / detminor_1_1
-    ) ** 0.5
+    circle_radius = (circle_center_x**2 + circle_center_y**2 + detminor_1_4 / detminor_1_1) ** 0.5
 
     return Circle(Point(circle_center_x, circle_center_y), circle_radius)
 

@@ -18,10 +18,12 @@ print(U)
 print(singularValues)
 print(V)
 
-Sigma = np.vstack([
-    np.diag(singularValues),
-    np.zeros((5, 3)),
-])
+Sigma = np.vstack(
+    [
+        np.diag(singularValues),
+        np.zeros((5, 3)),
+    ]
+)
 
 print(np.round(movieRatings - np.dot(U, np.dot(Sigma, V)), decimals=10))
 

@@ -64,6 +64,8 @@ def sorted_eigensystem(matrix, top_k=None):
     """
     top_k = top_k or len(matrix)
     eigenvalues, eigenvectors = numpy.linalg.eig(matrix)
+    eigenvalues = numpy.real_if_close(eigenvalues)
+    eigenvectors = numpy.real_if_close(eigenvectors)
 
     # sort the eigenvectors by eigenvalue from largest to smallest
     idx = eigenvalues.argsort()[::-1]

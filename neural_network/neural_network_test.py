@@ -18,8 +18,7 @@ def single_linear_relu(input_nodes, initial_weights=None):
 
 def single_linear_relu_network(node_count, initial_weights):
     input_nodes = InputNode.make_input_nodes(node_count)
-    relu_node = single_linear_relu(
-        input_nodes, initial_weights=initial_weights)
+    relu_node = single_linear_relu(input_nodes, initial_weights=initial_weights)
     error_node = L2ErrorNode(relu_node)
     return NeuralNetwork(relu_node, input_nodes, error_node=error_node)
 
@@ -48,13 +47,13 @@ def test_cache_repr():
     cache = eval(repr(cache))
     assert_that(repr(cache)).is_equal_to(expect)
 
+
 def test_linear_node_bad_initialization():
     input_nodes = InputNode.make_input_nodes(3)
     inputs = [1, 2, 3]
     initial_weights = [4, 3, 2, 1, 1]
     with pytest.raises(Exception):
-        linear_node = LinearNode(
-            input_nodes, initial_weights=initial_weights)
+        linear_node = LinearNode(input_nodes, initial_weights=initial_weights)
 
 
 def test_sigmoid_node_empty_parameters():
@@ -71,16 +70,13 @@ def test_pretty_print():
     relu = ReluNode(input_node)
     relu.evaluate([2])
 
-    assert_that(sigmoid.pretty_print()).is_equal_to(
-        "Sigmoid output=0.73\n  Constant(1)\n")
-    assert_that(relu.pretty_print()).is_equal_to(
-        "Relu output=2.00\n  InputNode(0) output = 2.00\n")
+    assert_that(sigmoid.pretty_print()).is_equal_to("Sigmoid output=0.73\n  Constant(1)\n")
+    assert_that(relu.pretty_print()).is_equal_to("Relu output=2.00\n  InputNode(0) output = 2.00\n")
 
     network = single_linear_relu_network(3, [-20, 3, 2, 1])
     network.evaluate([1, 2, 3])
     network.compute_error([1, 2, 3], 1)
-    assert_that(network.pretty_print()).is_equal_to(
-        """Relu output=0.00
+    assert_that(network.pretty_print()).is_equal_to("""Relu output=0.00
   Linear weights=-20.00,3.00,2.00,1.00 gradient=0.00,0.00,0.00,0.00 output=-10.00
     Constant(1)
     InputNode(0) output = 1.00
@@ -134,8 +130,7 @@ def test_linear_evaluate():
     inputs = [1, 2, 3]
     initial_weights = [4, 3, 2, 1]
     linear_node = LinearNode(input_nodes, initial_weights=initial_weights)
-    assert_that(linear_node.evaluate(inputs)
-                ).is_equal_to(4*1 + 3*1 + 2*2 + 3*1)
+    assert_that(linear_node.evaluate(inputs)).is_equal_to(4 * 1 + 3 * 1 + 2 * 2 + 3 * 1)
 
 
 def test_linear_local_gradient():
@@ -203,12 +198,12 @@ def test_neural_network_gradients():
     example = [2, -2]
     label = 1
 
-    '''
+    """
     l(w, x): linear node
     r(z): relu node
     f(w, x) = r(l(w, x))
     E(w, x, y): (r(l(w, x)) - y) ^ 2
-    '''
+    """
 
     # f(w, x) = 5
     # E(w, x, y) = 16
@@ -232,8 +227,7 @@ def test_neural_network_gradients():
 
     # ∂l/∂w_i = [1, 2, -2], ∂E/∂w_i = [8, 16, -16]
     assert_that(linear_node.local_parameter_gradient).is_equal_to([1, 2, -2])
-    assert_that(linear_node.global_parameter_gradient).is_equal_to(
-        [8, 16, -16])
+    assert_that(linear_node.global_parameter_gradient).is_equal_to([8, 16, -16])
 
 
 def test_neural_network_backpropagation_step():

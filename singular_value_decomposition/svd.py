@@ -12,7 +12,7 @@ def random_unit_vector(n):
 
 
 def svd_1d(A, epsilon=1e-10):
-    '''Compute the one-dimensional SVD.
+    """Compute the one-dimensional SVD.
 
     Arguments:
         A: an n-by-m matrix
@@ -20,7 +20,7 @@ def svd_1d(A, epsilon=1e-10):
 
     Returns:
         the top singular vector of A.
-    '''
+    """
 
     n, m = A.shape
     x = random_unit_vector(min(n, m))
@@ -45,7 +45,7 @@ def svd_1d(A, epsilon=1e-10):
 
 
 def svd(A, k=None, epsilon=1e-10):
-    '''Compute the singular value decomposition of a matrix A using
+    """Compute the singular value decomposition of a matrix A using
     the power method.
 
     Arguments:
@@ -58,7 +58,7 @@ def svd(A, k=None, epsilon=1e-10):
         A tuple (S, u, v), where S is a list of singular values,
         u is an n-by-k matrix containing the left singular vectors,
         v is a k-by-m matrix containnig the right-singular-vectors
-    '''
+    """
     A = np.array(A, dtype=float)
     n, m = A.shape
     svd_so_far = []

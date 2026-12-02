@@ -3,7 +3,7 @@ import random
 
 
 class CachedNodeData:
-    '''A simple cache for node-specific data used in evaluation and training
+    """A simple cache for node-specific data used in evaluation and training
     for a single labeled example.
 
     For each field, the description of the field assumes the following:
@@ -33,10 +33,16 @@ class CachedNodeData:
     - global_gradient: ∂E/∂f
     - local_parameter_gradient: [∂f/∂w_1, ∂f/∂w_2, ..., ∂f/∂w_k]
     - global_parameter_gradient: [∂E/∂w_1, ∂E/∂w_2, ..., ∂E/∂w_k]
-    '''
+    """
 
-    def __init__(self, output=None, local_gradient=None, global_gradient=None,
-                local_parameter_gradient=None, global_parameter_gradient=None):
+    def __init__(
+        self,
+        output=None,
+        local_gradient=None,
+        global_gradient=None,
+        local_parameter_gradient=None,
+        global_parameter_gradient=None,
+    ):
         self.output = output
         self.local_gradient = local_gradient
         self.global_gradient = global_gradient
@@ -45,16 +51,26 @@ class CachedNodeData:
 
     def __repr__(self):
         return (
-            "CachedNodeData(output=" + repr( self.output ) + ", " +
-            "local_gradient=" + repr( self.local_gradient ) + ", " +
-            "global_gradient=" + repr( self.global_gradient ) + ", " +
-            "local_parameter_gradient=" + repr( self.local_parameter_gradient ) + ", " +
-            "global_parameter_gradient=" + repr( self.global_parameter_gradient ) + ")"
+            "CachedNodeData(output="
+            + repr(self.output)
+            + ", "
+            + "local_gradient="
+            + repr(self.local_gradient)
+            + ", "
+            + "global_gradient="
+            + repr(self.global_gradient)
+            + ", "
+            + "local_parameter_gradient="
+            + repr(self.local_parameter_gradient)
+            + ", "
+            + "global_parameter_gradient="
+            + repr(self.global_parameter_gradient)
+            + ")"
         )
 
 
 class Node:
-    '''A node of a computation graph.
+    """A node of a computation graph.
 
     Attributes
 
@@ -86,7 +102,7 @@ class Node:
 
     If the Node is a terminal node (one that computes error for a training example)
     it must also have a method compute_error: [float], int -> float
-    '''
+    """
 
     def __init__(self, *arguments):
         self.has_parameters = False  # if this is True, child class must set self.parameters
@@ -99,39 +115,37 @@ class Node:
         for argument in self.arguments:
             argument.successors.append(self)
 
-        '''Argument nodes z_i will query this node f(z_1, ..., z_k) for ∂f/∂z_i, so we need to keep
-        track of the index for each argument node.'''
-        self.argument_to_index = {node: index for (
-            index, node) in enumerate(arguments)}
+        """Argument nodes z_i will query this node f(z_1, ..., z_k) for ∂f/∂z_i, so we need to keep
+        track of the index for each argument node."""
+        self.argument_to_index = {node: index for (index, node) in enumerate(arguments)}
 
     def do_gradient_descent_step(self, step_size):
-        '''The core gradient step subroutine: compute the gradient for each of this node's
-        tunable parameters, step away from the gradient.'''
+        """The core gradient step subroutine: compute the gradient for each of this node's
+        tunable parameters, step away from the gradient."""
         if self.has_parameters:
             for i, gradient_entry in enumerate(self.global_parameter_gradient):
                 # step away from the gradient
                 self.parameters[i] -= step_size * gradient_entry
 
-    '''Gradient computations which don't depend on the node's definition.'''
+    """Gradient computations which don't depend on the node's definition."""
 
     def compute_global_gradient(self):
-        '''Compute the derivative of the entire network with respect to this node.
+        """Compute the derivative of the entire network with respect to this node.
 
         This method must be overridden for any output nodes that are terminal during
         training, such as an error node.
-        '''
+        """
         return sum(
-            successor.global_gradient *
-            successor.local_gradient_for_argument(self)
+            successor.global_gradient * successor.local_gradient_for_argument(self)
             for successor in self.successors
         )
 
     def local_gradient_for_argument(self, argument):
-        '''Return the derivative of this node with respect to a particular argument.'''
+        """Return the derivative of this node with respect to a particular argument."""
         argument_index = self.argument_to_index[argument]
         return self.local_gradient[argument_index]
 
-    '''Cache lookups, computing on cache miss.'''
+    """Cache lookups, computing on cache miss."""
 
     def evaluate(self, inputs):
         if self.cache.output is None:
@@ -182,7 +196,8 @@ class Node:
 
 
 class InputNode(Node):
-    '''A Node representing an input to the computation graph.'''
+    """A Node representing an input to the computation graph."""
+
     def __init__(self, input_index):
         super().__init__()
         self.input_index = input_index
@@ -192,21 +207,20 @@ class InputNode(Node):
 
     @staticmethod
     def make_input_nodes(count):
-        '''A helper function so the user doesn't have to keep track of
-           the input indexes.
-        '''
+        """A helper function so the user doesn't have to keep track of
+        the input indexes.
+        """
         return [InputNode(i) for i in range(count)]
 
     def pretty_print(self, tabs=0):
         prefix = "  " * tabs
-        return "{}InputNode({}) output = {:.2f}".format(
-            prefix, self.input_index, self.output)
+        return "{}InputNode({}) output = {:.2f}".format(prefix, self.input_index, self.output)
 
 
 class ReluNode(Node):
-    '''A node for a rectified linear unit (ReLU), i.e. the one-input,
+    """A node for a rectified linear unit (ReLU), i.e. the one-input,
     one-output function relu(x) = max(0, x).
-    '''
+    """
 
     def compute_output(self, inputs):
         argument_value = self.arguments[0].evaluate(inputs)
@@ -225,15 +239,14 @@ class ReluNode(Node):
     def pretty_print(self, tabs=0):
         prefix = "  " * tabs
         return "{}Relu output={:.2f}\n{}\n".format(
-            prefix,
-            self.output,
-            self.arguments[0].pretty_print(tabs + 1))
+            prefix, self.output, self.arguments[0].pretty_print(tabs + 1)
+        )
 
 
 class SigmoidNode(Node):
-    '''A node for a classical sigmoid unit, i.e. the one-input,
+    """A node for a classical sigmoid unit, i.e. the one-input,
     one-output function s(x) = e^x / (e^x + 1)
-    '''
+    """
 
     def compute_output(self, inputs):
         argument_value = self.arguments[0].evaluate(inputs)
@@ -253,14 +266,13 @@ class SigmoidNode(Node):
     def pretty_print(self, tabs=0):
         prefix = "  " * tabs
         return "{}Sigmoid output={:.2f}\n{}\n".format(
-            prefix,
-            self.output,
-            self.arguments[0].pretty_print(tabs + 1))
+            prefix, self.output, self.arguments[0].pretty_print(tabs + 1)
+        )
 
 
 class ConstantNode(Node):
-    '''A constant (untrainable) node, used as the input to the "bias" entry
-       of a linear node.'''
+    """A constant (untrainable) node, used as the input to the "bias" entry
+    of a linear node."""
 
     def compute_output(self, inputs):
         return 1
@@ -271,14 +283,14 @@ class ConstantNode(Node):
 
 
 class LinearNode(Node):
-    '''A node for a linear node, i.e., the function with n inputs and n weights that
-       computes sum(w * x for (w, x) in zip(weights, inputs)).'''
+    """A node for a linear node, i.e., the function with n inputs and n weights that
+    computes sum(w * x for (w, x) in zip(weights, inputs))."""
 
     def __init__(self, arguments, initial_weights=None):
-        '''If the initial_weights are provided, they must be one longer
+        """If the initial_weights are provided, they must be one longer
         than the number of arguments, and the first entry must correspond
         to the bias.
-        '''
+        """
         super().__init__(ConstantNode(), *arguments)  # first arg is the bias
         self.initialize_weights(initial_weights)
         self.has_parameters = True
@@ -288,20 +300,15 @@ class LinearNode(Node):
         arglen = len(self.arguments)
         if initial_weights:
             if len(initial_weights) != arglen:
-                raise Exception(
-                    "Invalid initial_weights length {:d}".format(len(initial_weights)))
+                raise Exception("Invalid initial_weights length {:d}".format(len(initial_weights)))
             self.weights = initial_weights
         else:
             # set the initial weights randomly, according to a heuristic distribution
             weight_bound = 1.0 / math.sqrt(arglen)
-            self.weights = [
-                random.uniform(-weight_bound, weight_bound) for _ in range(arglen)]
+            self.weights = [random.uniform(-weight_bound, weight_bound) for _ in range(arglen)]
 
     def compute_output(self, inputs):
-        return sum(
-            w * x.evaluate(inputs)
-            for (w, x) in zip(self.weights, self.arguments)
-        )
+        return sum(w * x.evaluate(inputs) for (w, x) in zip(self.weights, self.arguments))
 
     def compute_local_gradient(self):
         return self.weights
@@ -311,34 +318,32 @@ class LinearNode(Node):
 
     def compute_global_parameter_gradient(self):
         return [
-            self.global_gradient *
-            self.local_parameter_gradient_for_argument(argument)
+            self.global_gradient * self.local_parameter_gradient_for_argument(argument)
             for argument in self.arguments
         ]
 
     def local_parameter_gradient_for_argument(self, argument):
-        '''Return the derivative of this node with respect to the weight
-        associated with a particular argument.'''
+        """Return the derivative of this node with respect to the weight
+        associated with a particular argument."""
         argument_index = self.argument_to_index[argument]
         return self.local_parameter_gradient[argument_index]
 
     def pretty_print(self, tabs=0):
-        argument_strs = '\n'.join(arg.pretty_print(tabs + 1)
-                                  for arg in self.arguments)
+        argument_strs = "\n".join(arg.pretty_print(tabs + 1) for arg in self.arguments)
         prefix = "  " * tabs
-        weights = ','.join(['%.2f' % w for w in self.weights])
-        gradient = ','.join(
-            ['%.2f' % w for w in self.global_parameter_gradient])
+        weights = ",".join(["%.2f" % w for w in self.weights])
+        gradient = ",".join(["%.2f" % w for w in self.global_parameter_gradient])
         return "{}Linear weights={} gradient={} output={:.2f}\n{}\n".format(
-            prefix, weights, gradient, self.output, argument_strs)
+            prefix, weights, gradient, self.output, argument_strs
+        )
 
 
 class L2ErrorNode(Node):
-    '''A node computing the squared deviation error function.
+    """A node computing the squared deviation error function.
 
     The function is f(z(x), y) = (z(x) - y)^2, where (x, y) is a labeled
     example and z(x) is the rest of the computation graph.
-    '''
+    """
 
     def compute_error(self, inputs, label):
         argument_value = self.arguments[0].evaluate(inputs)
@@ -354,9 +359,10 @@ class L2ErrorNode(Node):
 
 
 class NeuralNetwork:
-    '''A wrapper class for a computation graph, which encapsulates the
+    """A wrapper class for a computation graph, which encapsulates the
     backpropagation algorithm and training.
-    '''
+    """
+
     def __init__(self, terminal_node, input_nodes, error_node=None, step_size=None):
         self.terminal_node = terminal_node
         self.input_nodes = input_nodes
@@ -365,7 +371,7 @@ class NeuralNetwork:
         self.reset()
 
     def for_each(self, func):
-        '''Walk the graph and apply func to each node.'''
+        """Walk the graph and apply func to each node."""
         nodes_to_process = set([self.error_node])
         processed = set()
 
@@ -378,15 +384,16 @@ class NeuralNetwork:
     def reset(self):
         def reset_one(node):
             node.cache = CachedNodeData()
+
         self.for_each(reset_one)
 
     def evaluate(self, inputs):
-        '''Evaluate the computation graph on a single set of inputs.'''
+        """Evaluate the computation graph on a single set of inputs."""
         self.reset()
         return self.terminal_node.evaluate(inputs)
 
     def compute_error(self, inputs, label):
-        '''Compute the error for a given labeled example.'''
+        """Compute the error for a given labeled example."""
         self.reset()
         return self.error_node.compute_error(inputs, label)
 
@@ -395,7 +402,7 @@ class NeuralNetwork:
         self.for_each(lambda node: node.do_gradient_descent_step(step_size))
 
     def train(self, dataset, max_steps=10000):
-        '''Train the neural network on a dataset.
+        """Train the neural network on a dataset.
 
         Args:
             dataset: a list of pairs ([float], int) where the first entry is
@@ -404,19 +411,19 @@ class NeuralNetwork:
 
         Returns:
             None (self is modified)
-        '''
+        """
         for i in range(max_steps):
             inputs, label = random.choice(dataset)
             self.backpropagation_step(inputs, label, self.step_size)
 
             if i % int(max_steps / 10) == 0:
-                print('{:2.1f}%'.format(100 * i / max_steps))
+                print("{:2.1f}%".format(100 * i / max_steps))
 
     def error_on_dataset(self, dataset):
         errors = 0
         total = len(dataset)
 
-        for (example, label) in dataset:
+        for example, label in dataset:
             if round(self.evaluate(example)) != label:
                 errors += 1
 

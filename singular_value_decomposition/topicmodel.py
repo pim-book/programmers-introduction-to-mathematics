@@ -1,6 +1,7 @@
-'''A simple topic model using singular value decomposition
+"""A simple topic model using singular value decomposition
 applied to a corpus of CNN stories.
-'''
+"""
+
 import json
 import numpy as np
 from collections import Counter
@@ -11,12 +12,12 @@ from svd import svd
 
 
 def normalize(matrix):
-    '''Normalize a document term matrix according to a local and
+    """Normalize a document term matrix according to a local and
     global normalization factor.
 
     For this we chose a simple logarithmic local normalization
     with a global normalization based on entropy.
-    '''
+    """
     num_words, num_docs = matrix.shape
     local_factors = np.log(np.ones(matrix.shape) + matrix.copy())
 
@@ -27,8 +28,7 @@ def normalize(matrix):
     assert all(x > 0 for x in row_sums)
     probabilities = (probabilities.T / row_sums).T
 
-    entropies = (probabilities * np.ma.log(probabilities).filled(0) /
-                 np.log(num_docs))
+    entropies = probabilities * np.ma.log(probabilities).filled(0) / np.log(num_docs)
     global_factors = np.ones(num_words) + np.sum(entropies, axis=1)
 
     # multiply each column by the global factors for the rows
@@ -37,7 +37,7 @@ def normalize(matrix):
 
 
 def make_document_term_matrix(documents):
-    '''Return the document-term matrix for the given list of stories.
+    """Return the document-term matrix for the given list of stories.
 
     Arguments:
         documents: a list of dictionaries of the form
@@ -52,7 +52,7 @@ def make_document_term_matrix(documents):
     Returns:
         A document-term matrix. Entry [i, j] is the count of word i
         in story j.
-    '''
+    """
     words = all_words(documents)
     word_to_index = dict((word, i) for i, word in enumerate(words))
     index_to_word = dict(enumerate(words))
@@ -60,7 +60,7 @@ def make_document_term_matrix(documents):
 
     matrix = np.zeros((len(words), len(documents)))
     for doc_id, document in enumerate(documents):
-        doc_words = Counter(document['words'])
+        doc_words = Counter(document["words"])
         for word, count in doc_words.items():
             matrix[word_to_index[word], doc_id] = count
 
@@ -73,20 +73,20 @@ def cluster(vectors):
 
 
 def all_words(documents):
-    '''Return a list of all unique words in the input list of documents.'''
+    """Return a list of all unique words in the input list of documents."""
     words = set()
     for entry in documents:
-        words |= set(entry['words'])
+        words |= set(entry["words"])
     return list(sorted(words))
 
 
-def load(filename='all_stories.json'):
-    with open(filename, 'r') as infile:
+def load(filename="all_stories.json"):
+    with open(filename, "r") as infile:
         return json.loads(infile.read())
 
 
 def cluster_stories(documents, k=10):
-    '''Cluster a set of documents using a simple SVD-based topic model.
+    """Cluster a set of documents using a simple SVD-based topic model.
 
     Arguments:
         documents: a list of dictionaries of the form
@@ -102,9 +102,8 @@ def cluster_stories(documents, k=10):
         A pair of (word_clusters, document_clusters), where word_clusters
         is a clustering over the set of all words in all documents, and
         document_clustering is a clustering over the set of documents.
-    '''
-    matrix, (index_to_word, index_to_document) = make_document_term_matrix(
-        documents)
+    """
+    matrix, (index_to_word, index_to_document) = make_document_term_matrix(documents)
     matrix = normalize(matrix)
     sigma, U, V = svd(matrix, k=k)
 
@@ -115,14 +114,12 @@ def cluster_stories(documents, k=10):
     word_centers, word_clustering = cluster(projected_words)
 
     word_clusters = tuple(
-        tuple(index_to_word[i]
-              for (i, x) in enumerate(word_clustering) if x == j)
+        tuple(index_to_word[i] for (i, x) in enumerate(word_clustering) if x == j)
         for j in range(len(set(word_clustering)))
     )
 
     document_clusters = tuple(
-        tuple(index_to_document[i]['text']
-              for (i, x) in enumerate(document_clustering) if x == j)
+        tuple(index_to_document[i]["text"] for (i, x) in enumerate(document_clustering) if x == j)
         for j in range(len(set(document_clustering)))
     )
 

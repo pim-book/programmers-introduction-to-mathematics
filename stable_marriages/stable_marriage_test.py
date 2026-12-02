@@ -43,8 +43,7 @@ def test_stable_marriage_two():
     suitors = [Suitor(0, [0, 1]), Suitor(1, [1, 0])]
     suiteds = [Suited(0, [0, 1]), Suited(1, [1, 0])]
     marriage = stable_marriage(suitors, suiteds)
-    assert_that(marriage).is_equal_to(
-        {suitors[0]: suiteds[0], suitors[1]: suiteds[1]})
+    assert_that(marriage).is_equal_to({suitors[0]: suiteds[0], suitors[1]: suiteds[1]})
     assert_that(verify_stable(suitors, suiteds, marriage)).is_true()
 
 
@@ -68,14 +67,16 @@ def test_stable_marriage_six():
     ]
 
     marriage = stable_marriage(suitors, suiteds)
-    assert_that(marriage).is_equal_to({
-        suitors[0]: suiteds[3],
-        suitors[1]: suiteds[2],
-        suitors[2]: suiteds[5],
-        suitors[3]: suiteds[0],
-        suitors[4]: suiteds[4],
-        suitors[5]: suiteds[1],
-    })
+    assert_that(marriage).is_equal_to(
+        {
+            suitors[0]: suiteds[3],
+            suitors[1]: suiteds[2],
+            suitors[2]: suiteds[5],
+            suitors[3]: suiteds[0],
+            suitors[4]: suiteds[4],
+            suitors[5]: suiteds[1],
+        }
+    )
     assert_that(verify_stable(suitors, suiteds, marriage)).is_true()
 
 
@@ -99,12 +100,14 @@ def test_stable_marriage_all_tied():
     ]
 
     marriage = stable_marriage(suitors, suiteds)
-    assert_that(marriage).is_equal_to({
-        suitors[0]: suiteds[5],
-        suitors[1]: suiteds[4],
-        suitors[2]: suiteds[3],
-        suitors[3]: suiteds[2],
-        suitors[4]: suiteds[1],
-        suitors[5]: suiteds[0],
-    })
+    assert_that(marriage).is_equal_to(
+        {
+            suitors[0]: suiteds[5],
+            suitors[1]: suiteds[4],
+            suitors[2]: suiteds[3],
+            suitors[3]: suiteds[2],
+            suitors[4]: suiteds[1],
+            suitors[5]: suiteds[0],
+        }
+    )
     assert_that(verify_stable(suitors, suiteds, marriage)).is_true()
