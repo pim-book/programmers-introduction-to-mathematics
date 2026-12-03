@@ -11,7 +11,7 @@ If you want to edit the code (you plucky little ruffian), you'll have to install
 ```
 yarn install  # or npm install
 # edit files...
-gulp build    # or gulp watch for auto builds
+yarn build    # or `yarn watch` for auto builds
 open index.html
 ```
 
