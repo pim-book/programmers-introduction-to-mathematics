@@ -1,42 +1,14 @@
 (() => {
-  var __create = Object.create;
   var __defProp = Object.defineProperty;
-  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-  var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __getProtoOf = Object.getPrototypeOf;
-  var __hasOwnProp = Object.prototype.hasOwnProperty;
   var __knownSymbol = (name, symbol) => (symbol = Symbol[name]) ? symbol : /* @__PURE__ */ Symbol.for("Symbol." + name);
   var __typeError = (msg) => {
     throw TypeError(msg);
   };
   var __pow = Math.pow;
-  var __commonJS = (cb, mod) => function __require() {
-    try {
-      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-    } catch (e) {
-      throw mod = 0, e;
-    }
-  };
   var __export = (target, all) => {
     for (var name in all)
       __defProp(target, name, { get: all[name], enumerable: true });
   };
-  var __copyProps = (to, from, except, desc) => {
-    if (from && typeof from === "object" || typeof from === "function") {
-      for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-    }
-    return to;
-  };
-  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-    // If the importer is in node compatibility mode or this is not an ESM
-    // file that has been converted to a CommonJS file using a Babel-
-    // compatible transform (i.e. "__esModule" has not been set), then set
-    // "default" to the CommonJS "module.exports" for node compatibility.
-    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
-    mod
-  ));
   var __await = function(promise, isYieldStar) {
     this[0] = promise;
     this[1] = isYieldStar;
@@ -69,155 +41,6 @@
       throw x3;
     }, "return" in obj && method("return"), it;
   };
-
-  // geometry.js
-  var require_geometry = __commonJS({
-    "geometry.js"(exports, module) {
-      function innerProduct(a4, b) {
-        return a4.x * b.x + a4.y * b.y;
-      }
-      var Vector = class _Vector {
-        constructor(x3, y3, arrowheadSize2 = 100) {
-          this.x = x3;
-          this.y = y3;
-          this.arrowheadSize = arrowheadSize2;
-        }
-        add(other) {
-          return new _Vector(this.x + other.x, this.y + other.y);
-        }
-        subtract(other) {
-          return new _Vector(this.x - other.x, this.y - other.y);
-        }
-        scale(scalar) {
-          return new _Vector(this.x * scalar, this.y * scalar);
-        }
-        toString() {
-          let roundedX = Math.round(this.x * 100) / 100;
-          let roundedY = Math.round(this.y * 100) / 100;
-          return `(${roundedX}, ${roundedY})`;
-        }
-        arrowheadOffset() {
-          let angleFromHorizontal = Math.atan2(this.y, this.x);
-          let angleFromVertical = Math.PI / 2 - angleFromHorizontal;
-          let angleDeg = parseInt(angleFromVertical * 180 / Math.PI);
-          let halfLength = Math.sqrt(this.arrowheadSize) / 2;
-          let arrowheadOffsetX = -halfLength * Math.cos(angleFromHorizontal);
-          let arrowheadOffsetY = halfLength * Math.sin(angleFromHorizontal);
-          return [arrowheadOffsetX, arrowheadOffsetY, angleDeg];
-        }
-        normalized() {
-          let norm = this.norm();
-          return new _Vector(this.x / norm, this.y / norm);
-        }
-        norm() {
-          return Math.sqrt(this.x * this.x + this.y * this.y);
-        }
-        project(w) {
-          let normalizedW = w.normalized();
-          let signedLength = innerProduct(this, normalizedW);
-          return new _Vector(
-            normalizedW.x * signedLength,
-            normalizedW.y * signedLength
-          );
-        }
-      };
-      module.exports = {
-        Vector,
-        innerProduct
-      };
-    }
-  });
-
-  // springs.js
-  var require_springs = __commonJS({
-    "springs.js"(exports, module) {
-      var import_geometry = __toESM(require_geometry());
-      var displayScaling = 1;
-      var Bead = class {
-        constructor(x3, y3, id2, mass = 20) {
-          this.id = id2;
-          this.mass = mass;
-          this.position = new import_geometry.Vector(x3, y3);
-          this.velocity = new import_geometry.Vector(0, 0);
-          this.acceleration = new import_geometry.Vector(0, 0);
-          this.force = new import_geometry.Vector(0, 0);
-        }
-        displayForce() {
-          return this.position.add(this.force.scale(displayScaling));
-        }
-        simulateStep() {
-          this.acceleration = this.force.scale(1 / this.mass);
-          this.velocity = this.velocity.add(this.acceleration);
-          this.position = this.position.add(this.velocity);
-        }
-        toString() {
-          return `${this.id}: (p: ${this.position}, v: ${this.velocity}, a: ${this.acceleration})`;
-        }
-      };
-      var SpringForce = class {
-        constructor(bead1, bead2, equilibriumLength, springConstant = 1) {
-          let displacementVector = bead2.position.subtract(bead1.position);
-          this.distance = displacementVector.norm();
-          this.forceMagnitude = springConstant * Math.max(0, this.distance - equilibriumLength);
-          this.forceOnBead1 = displacementVector.normalized().scale(this.forceMagnitude);
-          this.forceOnBead2 = displacementVector.normalized().scale(-this.forceMagnitude);
-        }
-      };
-      var System2 = class {
-        // Coordinate system has (0,0) in the center.
-        constructor(width2, numBeads = 10, equilibriumLength = 5) {
-          this.beads = [];
-          this.distanceBetween = 150;
-          this.equilibriumLength = equilibriumLength;
-          let leftEndpoint = [-width2 / 2 + 25, 0];
-          for (let i = 0; i < numBeads + 2; i++) {
-            this.beads.push(
-              new Bead(
-                leftEndpoint[0] + i * this.distanceBetween,
-                leftEndpoint[1],
-                "bead" + i
-              )
-            );
-          }
-        }
-        updateForces() {
-          this.forces = {};
-          for (let i = 0; i < this.beads.length - 1; i++) {
-            if (i == 0) {
-              this.forces[i] = [];
-            }
-            this.forces[i + 1] = [];
-            let jointForce = new SpringForce(
-              this.beads[i],
-              this.beads[i + 1],
-              this.equilibriumLength
-            );
-            this.forces[i].push(jointForce.forceOnBead1);
-            this.forces[i + 1].push(jointForce.forceOnBead2);
-          }
-          for (let i = 1; i < this.beads.length - 1; i++) {
-            let finalForce = new import_geometry.Vector(0, 0);
-            for (let force of this.forces[i]) {
-              finalForce = finalForce.add(force);
-            }
-            this.beads[i].force = finalForce;
-          }
-        }
-        updateBeads() {
-          for (let i = 1; i < this.beads.length - 1; i++) {
-            this.beads[i].simulateStep();
-          }
-        }
-        simulateStep() {
-          this.updateForces();
-          this.updateBeads();
-        }
-      };
-      module.exports = {
-        System: System2
-      };
-    }
-  });
 
   // node_modules/d3/dist/d3.mjs
   var d3_exports = {};
@@ -16357,8 +16180,140 @@
   // node_modules/d3/dist/d3.mjs
   var version = "7.9.2";
 
+  // geometry.js
+  function innerProduct(a4, b) {
+    return a4.x * b.x + a4.y * b.y;
+  }
+  var Vector = class _Vector {
+    constructor(x3, y3, arrowheadSize2 = 100) {
+      this.x = x3;
+      this.y = y3;
+      this.arrowheadSize = arrowheadSize2;
+    }
+    add(other) {
+      return new _Vector(this.x + other.x, this.y + other.y);
+    }
+    subtract(other) {
+      return new _Vector(this.x - other.x, this.y - other.y);
+    }
+    scale(scalar) {
+      return new _Vector(this.x * scalar, this.y * scalar);
+    }
+    toString() {
+      let roundedX = Math.round(this.x * 100) / 100;
+      let roundedY = Math.round(this.y * 100) / 100;
+      return `(${roundedX}, ${roundedY})`;
+    }
+    arrowheadOffset() {
+      let angleFromHorizontal = Math.atan2(this.y, this.x);
+      let angleFromVertical = Math.PI / 2 - angleFromHorizontal;
+      let angleDeg = parseInt(angleFromVertical * 180 / Math.PI);
+      let halfLength = Math.sqrt(this.arrowheadSize) / 2;
+      let arrowheadOffsetX = -halfLength * Math.cos(angleFromHorizontal);
+      let arrowheadOffsetY = halfLength * Math.sin(angleFromHorizontal);
+      return [arrowheadOffsetX, arrowheadOffsetY, angleDeg];
+    }
+    normalized() {
+      let norm = this.norm();
+      return new _Vector(this.x / norm, this.y / norm);
+    }
+    norm() {
+      return Math.sqrt(this.x * this.x + this.y * this.y);
+    }
+    project(w) {
+      let normalizedW = w.normalized();
+      let signedLength = innerProduct(this, normalizedW);
+      return new _Vector(
+        normalizedW.x * signedLength,
+        normalizedW.y * signedLength
+      );
+    }
+  };
+
+  // springs.js
+  var displayScaling = 1;
+  var Bead = class {
+    constructor(x3, y3, id2, mass = 20) {
+      this.id = id2;
+      this.mass = mass;
+      this.position = new Vector(x3, y3);
+      this.velocity = new Vector(0, 0);
+      this.acceleration = new Vector(0, 0);
+      this.force = new Vector(0, 0);
+    }
+    displayForce() {
+      return this.position.add(this.force.scale(displayScaling));
+    }
+    simulateStep() {
+      this.acceleration = this.force.scale(1 / this.mass);
+      this.velocity = this.velocity.add(this.acceleration);
+      this.position = this.position.add(this.velocity);
+    }
+    toString() {
+      return `${this.id}: (p: ${this.position}, v: ${this.velocity}, a: ${this.acceleration})`;
+    }
+  };
+  var SpringForce = class {
+    constructor(bead1, bead2, equilibriumLength, springConstant = 1) {
+      let displacementVector = bead2.position.subtract(bead1.position);
+      this.distance = displacementVector.norm();
+      this.forceMagnitude = springConstant * Math.max(0, this.distance - equilibriumLength);
+      this.forceOnBead1 = displacementVector.normalized().scale(this.forceMagnitude);
+      this.forceOnBead2 = displacementVector.normalized().scale(-this.forceMagnitude);
+    }
+  };
+  var System = class {
+    // Coordinate system has (0,0) in the center.
+    constructor(width2, numBeads = 10, equilibriumLength = 5) {
+      this.beads = [];
+      this.distanceBetween = 150;
+      this.equilibriumLength = equilibriumLength;
+      let leftEndpoint = [-width2 / 2 + 25, 0];
+      for (let i = 0; i < numBeads + 2; i++) {
+        this.beads.push(
+          new Bead(
+            leftEndpoint[0] + i * this.distanceBetween,
+            leftEndpoint[1],
+            "bead" + i
+          )
+        );
+      }
+    }
+    updateForces() {
+      this.forces = {};
+      for (let i = 0; i < this.beads.length - 1; i++) {
+        if (i == 0) {
+          this.forces[i] = [];
+        }
+        this.forces[i + 1] = [];
+        let jointForce = new SpringForce(
+          this.beads[i],
+          this.beads[i + 1],
+          this.equilibriumLength
+        );
+        this.forces[i].push(jointForce.forceOnBead1);
+        this.forces[i + 1].push(jointForce.forceOnBead2);
+      }
+      for (let i = 1; i < this.beads.length - 1; i++) {
+        let finalForce = new Vector(0, 0);
+        for (let force of this.forces[i]) {
+          finalForce = finalForce.add(force);
+        }
+        this.beads[i].force = finalForce;
+      }
+    }
+    updateBeads() {
+      for (let i = 1; i < this.beads.length - 1; i++) {
+        this.beads[i].simulateStep();
+      }
+    }
+    simulateStep() {
+      this.updateForces();
+      this.updateBeads();
+    }
+  };
+
   // main.js
-  var import_springs = __toESM(require_springs());
   var width = 1e3;
   var height = 600;
   var svg2 = select("body").insert("svg", ":first-child").attr("width", width).attr("height", height);
@@ -16517,7 +16472,7 @@
     }
     resetPositions(values);
   }
-  var system = new import_springs.System(width, 5);
+  var system = new System(width, 5);
   var timer2 = null;
   var systemSVG = createSystemSVG(system);
   var initialDisplacements = [0, 50, 0, 0, 0];

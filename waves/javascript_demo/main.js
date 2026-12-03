@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import { System } from "./springs";
+import { System } from "./springs.js";
 
 let width = 1000;
 let height = 600;

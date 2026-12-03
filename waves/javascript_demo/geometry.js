@@ -58,7 +58,4 @@ class Vector {
   }
 }
 
-module.exports = {
-  Vector,
-  innerProduct
-};
+export { Vector, innerProduct };
