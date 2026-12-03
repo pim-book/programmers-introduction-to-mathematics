@@ -1744,12 +1744,16 @@ fs.realpath@^1.0.0:
   version "1.0.0"
   resolved "https://registry.yarnpkg.com/fs.realpath/-/fs.realpath-1.0.0.tgz#1504ad2523158caa40db4a2787cb01411994ea4f"
 
-fsevents@^1.0.0, fsevents@^1.1.3:
+fsevents@^1.0.0:
   version "1.2.4"
   resolved "https://registry.yarnpkg.com/fsevents/-/fsevents-1.2.4.tgz#f41dcb1af2582af3692da36fc55cbd8e1041c426"
   dependencies:
     nan "^2.9.2"
     node-pre-gyp "^0.10.0"
+
+fsevents@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/fsevents/-/fsevents-2.0.0.tgz#f3706a11382bb62d9dc21c149edcdc1975b4c6ca"
 
 function-bind@^1.1.1:
   version "1.1.1"
