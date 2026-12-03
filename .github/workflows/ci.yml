@@ -52,3 +52,36 @@ jobs:
           file: coverage.xml
           format: cobertura
           fail-on-error: false
+
+  waves-javascript-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: waves/javascript_demo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: waves/javascript_demo/.nvmrc
+          cache: "yarn"
+          cache-dependency-path: waves/javascript_demo/yarn.lock
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Build
+        run: yarn build
+
+      - name: Check committed bundle is up to date
+        run: |
+          git diff --exit-code -- build/ || {
+            echo "::error::build/ is stale; run 'yarn build' in waves/javascript_demo and commit the result."
+            exit 1
+          }
+
+      - name: Test
+        run: yarn test

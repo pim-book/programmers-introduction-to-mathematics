@@ -1,4 +1,4 @@
-import { Vector } from "./geometry";
+import { Vector } from "./geometry.js";
 
 let displayScaling = 1;
 
@@ -105,6 +105,4 @@ class System {
   }
 }
 
-module.exports = {
-  System
-};
+export { System };

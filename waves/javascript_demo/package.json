@@ -1,7 +1,10 @@
 {
   "name": "springs-experiments",
   "version": "1.0.0",
-  "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "repository": "https://github.com/j2kun/springs-experiments",
   "license": "MIT",
   "contributors": [
@@ -11,24 +14,15 @@
     }
   ],
   "scripts": {
-    "babel": "babel --presets es2015 js/main.js -o build/main.bundle.js"
+    "build": "esbuild main.js --bundle --target=es2015 --sourcemap --outfile=build/main.bundle.js",
+    "watch": "esbuild main.js --bundle --target=es2015 --sourcemap --outfile=build/main.bundle.js --watch",
+    "test": "node --test"
   },
   "devDependencies": {
-    "babel-cli": "^6.22.2",
-    "babel-core": "^6.22.1",
-    "babel-preset-es2015": "^6.22.0",
-    "babelify": "^7.3.0",
-    "browserify": "^14.1.0",
-    "gulp": "^3.9.1",
-    "gulp-sourcemaps": "^2.4.1",
-    "gulp-uglify": "^2.0.1",
-    "vinyl-buffer": "^1.0.0",
-    "vinyl-source-stream": "^1.1.0"
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1"
   },
   "dependencies": {
-    "d3": "^4.7.4",
-    "d3-drag": "^1.0.4",
-    "fsevents": "^1.1.3",
-    "jquery": "^3.5.0"
+    "d3": "^7.9.2"
   }
 }
