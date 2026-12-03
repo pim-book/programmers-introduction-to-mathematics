@@ -2,6 +2,9 @@
   "name": "springs-experiments",
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "repository": "https://github.com/j2kun/springs-experiments",
   "license": "MIT",
   "contributors": [
@@ -17,7 +20,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "jsdom": "^29.1.1"
+    "jsdom": "^31.0.1"
   },
   "dependencies": {
     "d3": "^7.9.2"

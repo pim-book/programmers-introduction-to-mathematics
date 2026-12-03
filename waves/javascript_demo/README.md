@@ -8,6 +8,9 @@ If you want to run this demo locally, you can simply clone the repo and open ind
 
 If you want to edit the code (you plucky little ruffian), you'll have to install the Javascript dependencies.
 
+This requires Node 26 or later (pinned in `.nvmrc`; with
+[nvm](https://github.com/nvm-sh/nvm), run `nvm use` in this directory).
+
 ```
 yarn install  # or npm install
 # edit files...

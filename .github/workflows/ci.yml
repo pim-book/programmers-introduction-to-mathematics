@@ -66,7 +66,7 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
-          node-version: lts/*
+          node-version-file: waves/javascript_demo/.nvmrc
           cache: "yarn"
           cache-dependency-path: waves/javascript_demo/yarn.lock
 
