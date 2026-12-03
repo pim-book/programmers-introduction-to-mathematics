@@ -11,18 +11,11 @@
     }
   ],
   "scripts": {
-    "build": "gulp build",
-    "watch": "gulp watch"
+    "build": "esbuild main.js --bundle --target=es2015 --sourcemap --outfile=build/main.bundle.js",
+    "watch": "esbuild main.js --bundle --target=es2015 --sourcemap --outfile=build/main.bundle.js --watch"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.17",
-    "@babel/preset-env": "^7.29.17",
-    "babelify": "^10.0.0",
-    "browserify": "^17.0.1",
-    "exorcist": "^2.0.0",
-    "fancy-log": "^2.0.0",
-    "gulp": "^5.0.1",
-    "vinyl-source-stream": "^2.0.0"
+    "esbuild": "^0.28.2"
   },
   "dependencies": {
     "d3": "^7.9.2"
